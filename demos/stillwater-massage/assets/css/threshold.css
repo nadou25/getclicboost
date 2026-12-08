@@ -1,0 +1,243 @@
+/* The Threshold: bright desert exterior on one side, dim treatment room on the other */
+
+.threshold {
+  --th-ease: cubic-bezier(.22, .61, .36, 1);
+  --th-ink: #14100C;
+  --th-seam: rgba(233, 196, 106, .6);
+  --th-outside-h: 42vh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(560px, 80vh, 760px);
+  background: var(--th-ink);
+  color: #FFF7E8;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Exterior half: a sunlit plaster wall with one arched doorway (drawn, no photo) */
+.threshold-outside { position: relative; overflow: hidden; background: #3A2A1E; min-height: 0; }
+.threshold-photo {
+  --th-ground: 20%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .84;
+  transform: none;
+  background:
+    /* low sun washing the wall from the upper left */
+    radial-gradient(ellipse 85% 60% at 12% 0%, rgba(255, 248, 228, .95) 0%, rgba(255, 248, 228, 0) 72%),
+    /* long afternoon shadow falling across the wall */
+    linear-gradient(118deg, transparent 0 58%, rgba(122, 70, 40, .2) 58% 100%),
+    /* paving */
+    linear-gradient(180deg, transparent 0 calc(100% - var(--th-ground)), #B9825C calc(100% - var(--th-ground)) calc(100% - var(--th-ground) + 2px), #A06A48 calc(100% - var(--th-ground) + 2px) 100%),
+    /* plaster */
+    linear-gradient(172deg, #F7E3C3 0%, #EDC79C 46%, #DDA678 100%);
+}
+.threshold-door {
+  position: absolute;
+  left: 50%;
+  bottom: var(--th-ground);
+  width: clamp(104px, 24%, 190px);
+  height: 58%;
+  transform: translateX(-50%);
+  border-radius: 999px 999px 0 0;
+  background:
+    /* candlelight far inside */
+    radial-gradient(ellipse 60% 22% at 50% 96%, rgba(240, 170, 90, .5) 0%, rgba(240, 170, 90, 0) 100%),
+    linear-gradient(180deg, #2C1B12 0%, #150D08 100%);
+  box-shadow:
+    0 0 0 10px rgba(255, 244, 224, .5),
+    0 0 0 11px rgba(150, 96, 62, .28),
+    inset 14px 0 26px rgba(0, 0, 0, .45);
+}
+/* The step in front of the door */
+.threshold-door::after {
+  content: "";
+  position: absolute;
+  left: -22%;
+  right: -22%;
+  bottom: -12px;
+  height: 12px;
+  background: linear-gradient(180deg, #F3DDBD, #D9B48C);
+  box-shadow: 0 10px 18px rgba(74, 40, 20, .28);
+}
+.js .threshold .threshold-photo {
+  transition: opacity 1600ms var(--th-ease), transform 1600ms var(--th-ease);
+}
+.js .threshold:not(.is-in) .threshold-photo { opacity: 1; transform: scale(1.06); }
+
+.threshold-label {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 248, 239, .75);
+  color: #3B2A1E;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+/* Treatment-room half */
+.threshold-inside {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 7vw, 104px) clamp(36px, 5.5vw, 96px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--th-ink);
+}
+.threshold-media { position: absolute; inset: 0; z-index: -3; overflow: hidden; }
+.threshold-inside .cine-band-veil,
+.threshold-inside .cine-band-grain { position: absolute; inset: 0; }
+
+.threshold-copy { position: relative; z-index: 1; width: 100%; max-width: 420px; text-align: left; }
+.threshold-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: rgba(255, 247, 232, .88);
+}
+.threshold-eyebrow .hairline { width: 40px; height: 1px; background: var(--clay-light, #D8967A); }
+.threshold-quote {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -.01em;
+  color: #FFF4DC;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 8px 28px rgba(0, 0, 0, .45);
+  text-wrap: balance;
+}
+.threshold-quote em {
+  display: block;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 300;
+  color: #F0CE8A;
+}
+.threshold-caption {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.65;
+  color: rgba(255, 247, 232, .92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 4px 18px rgba(0, 0, 0, .5);
+}
+.threshold-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255, 247, 232, .75);
+}
+.threshold-meta .dot { color: rgba(229, 204, 140, .6); }
+
+/* Seam and drop mark */
+.threshold-seam {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--th-seam);
+  pointer-events: none;
+}
+.threshold-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--th-ink);
+  border: 1px solid var(--th-seam);
+  color: #E9C46A;
+  transform: translate(-50%, -50%);
+}
+.threshold-mark svg { width: 24px; height: 24px; }
+
+/* Copy reveal: starts 500 ms after the photo, once */
+.js .threshold .threshold-copy > * {
+  transition: opacity 600ms var(--th-ease) 500ms, transform 600ms var(--th-ease) 500ms;
+}
+.js .threshold:not(.is-in) .threshold-copy > * { opacity: 0; transform: translateY(24px); }
+
+/* Phone: stacked, exterior on top */
+@media (max-width: 760px) {
+  .threshold {
+    --th-outside-h: 42svh;
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--th-outside-h) minmax(440px, auto);
+    min-height: 0;
+  }
+  .threshold-label { top: 16px; left: 16px; }
+  .threshold-seam { top: var(--th-outside-h); bottom: auto; left: 0; right: 0; width: auto; height: 1px; }
+  .threshold-inside { align-items: flex-end; min-height: 440px; padding: 72px 20px 44px; }
+  .threshold-inside::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent 0%, rgba(12, 9, 7, .92) 55%);
+    pointer-events: none;
+  }
+  .threshold-copy { max-width: 360px; }
+  .threshold-quote { font-size: clamp(40px, 11.5vw, 48px); }
+  .threshold-meta { font-size: 10px; letter-spacing: .18em; }
+}
+@supports not (height: 1svh) { .threshold { --th-outside-h: 42vh; } }
+
+/* Reduced motion: final state, still frame of the video */
+@media (prefers-reduced-motion: reduce) {
+  .js .threshold .threshold-photo,
+  .js .threshold .threshold-copy > * { transition: none; }
+  .js .threshold:not(.is-in) .threshold-photo { opacity: .84; transform: none; }
+  .js .threshold:not(.is-in) .threshold-copy > * { opacity: 1; transform: none; }
+  .threshold-video { visibility: hidden; }
+  .js .threshold-video { visibility: visible; }
+}
+
+/* Layout fixes: halves fill the band; copy stays readable over the footage */
+.threshold { grid-template-rows: minmax(clamp(560px, 80vh, 760px), auto); }
+.threshold-inside .cine-band-veil {
+  background:
+    linear-gradient(90deg, rgba(12, 9, 7, .94) 0%, rgba(12, 9, 7, .86) 60%, rgba(12, 9, 7, .55) 100%),
+    linear-gradient(180deg, rgba(15, 12, 9, .5) 0%, rgba(15, 12, 9, .3) 40%, rgba(15, 12, 9, .8) 100%);
+}
+@media (max-width: 760px) {
+  .threshold { grid-template-rows: var(--th-outside-h) minmax(440px, auto); }
+  .threshold-inside .cine-band-veil { background: rgba(12, 9, 7, .45); }
+}
+
+.threshold { padding: 0; margin: 0; }
+
+/* The footage sits UNDER the veil and the grain (the media box is its own stacking context). */
+.threshold-media .threshold-video { z-index: 0; }
+.threshold-inside .cine-band-veil { z-index: 1; }
+.threshold-inside .cine-band-grain { z-index: 2; }
+
+@media (max-width: 760px) {
+  .threshold-photo { --th-ground: 16%; }
+  .threshold-door { height: 62%; }
+}

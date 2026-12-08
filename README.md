@@ -1,68 +1,54 @@
-# Clicboost — Landing Portfolio
+# Clicboost — U.S. site
 
-Landing page premium bilingue (FR/EN) — Studio web freelance spécialisé TPE & artisans.
+Showcase site for Clicboost: custom websites for American small businesses.
+One offer: **$144 for the first 10 U.S. clients, then $490.**
 
-## Caracteristiques
-
-- **Light mode par défaut + dark mode toggle** persisté en localStorage
-- **Bilingue FR / EN** — toggle nav, i18n complet (~120 clés par langue)
-- **Hero refonte** — bicolonne avec photo profil en picture/srcset, badges réassurance, blobs SVG animés
-- **Nouvelles sections** : Process (timeline 4 étapes) + FAQ accordéon (8 questions) + Contact refonte
-- **Lightbox** au click sur les cartes réalisations (fade + scale)
-- **Bouton WhatsApp flottant** (fixed bottom-right, pulse animé)
-- **Formulaire contact** avec validation inline aria-invalid + honeypot anti-spam
-- **Tarifs mis à jour** : 390€ / 590€ / 890€ (Essentiel / Pro / Premium)
-- **Performance** — preload LCP image, picture srcset mobile/desktop, lazy loading, fetchpriority
-- **SEO** — Schema.org ProfessionalService, title 60 chars, description 155 chars, OG/Twitter Cards
-- **Accessibilité** — focus-visible jaune, touch targets 44px, ARIA complet, prefers-reduced-motion
+Static HTML/CSS/JS, no build step, no dependencies. Hosted on GitHub Pages (`CNAME` = getclicboost.com).
 
 ## Structure
 
 ```
-landing-portfolio/
-├── index.html
-├── sitemap.xml
-├── robots.txt
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   ├── js/
-│   │   └── main.js
-│   └── images/
-│       ├── profile.webp        (photo desktop)
-│       ├── profile-mobile.webp (photo mobile)
-│       └── ...
-└── README.md
+index.html            Home page (hero, work, offer, process, promises, studio, FAQ, request form)
+legal.html            Legal notice (French business identity, in English)
+privacy.html          Privacy policy and cookies
+404.html              Not-found page
+assets/css/site.css   Shared styles: tokens, type, buttons, header, footer, legal pages, cookie banner
+assets/css/home.css   Home page sections only (index.html loads it after site.css)
+assets/js/site.js     Behaviour: founding-spot counter, menu, reveal, filmstrip, demos on the hero
+                      phones and the studio screens, request form
+assets/js/consent.js  Cookie banner (Google Analytics 4, Consent Mode v2)
+assets/images/work/   Preview images of the demos (generated from the demos themselves)
+demos/<slug>/         Eight demo websites of fictional U.S. businesses (noindex)
 ```
 
-## Lancement local
+Legacy, private and unlinked (French, euro prices): `paiement.html`, `payer-*.html`,
+`mentions-legales.html`, with `assets/css/styles.css` and `assets/js/main.js`.
+
+## Things to keep true
+
+- **Founding spots.** `OFFER.spotsTaken` at the top of `assets/js/site.js` is the only number to
+  change when a founding client signs. At 10 the page switches by itself to "all founding spots
+  are taken, sites are now $490" (top bar, hero price, ticket, price card), but the rest of the
+  copy still says $144 and must be rewritten by hand: title and meta description, "Why $144?",
+  the FAQ, the JSON-LD offer and `assets/images/og-us.png`.
+- **No invented proof.** No fake reviews, client logos or results, and no stock people shown as
+  "the team": the studio is presented through its own work (the demos on the hero phones and on
+  the studio screens). The demos are labelled as fictional businesses on every page (ribbon +
+  legal notice) and under the hero phones.
+- **Preview images.** The three files per demo in `assets/images/work/` (`<slug>-hero.webp`,
+  `<slug>.webp`, `<slug>-phone.webp`) are screenshots of the demos. Regenerate them whenever a
+  demo changes, or the home page shows an old version of it.
+- **Request form.** Sent through `formsubmit.co` to `contact@clicboost.fr`; on failure or after
+  15 seconds without an answer the page shows the email address instead. With JavaScript off the
+  browser posts the form straight to FormSubmit. No payment is taken on the site.
+- **Analytics.** Google Analytics is downloaded by `assets/js/consent.js` only after the visitor
+  accepts; declining later deletes the `_ga` cookies. Do not put the Google script tag back in
+  the `<head>` of the English pages.
+
+## Local preview
 
 ```bash
-cd landing-portfolio
-python -m http.server 8004
+python -m http.server 8123
 ```
 
-Puis ouvrir http://localhost:8004
-
-## Personnalisation rapide
-
-- **Nom de marque** : "Clicboost" — déjà mis à jour partout
-- **Tarifs** : section `.services-grid` dans `index.html`
-- **Email** : `contact@clicboost.fr`
-- **WhatsApp** : remplacer `33612345678` dans `index.html` (2 occurrences) et `main.js`
-- **Calendly** : remplacer `https://calendly.com/merouaninadir`
-- **Couleur principale** : `--accent: #F5C518` dans `styles.css`
-- **Dark mode par défaut** : changer `data-theme="light"` en `data-theme="dark"` sur `<html>`
-
-## Stack
-
-- HTML5 sémantique (WAI-ARIA complet)
-- CSS3 (Custom Properties, Grid, Flexbox, Backdrop-filter, dark mode)
-- Vanilla JS (IntersectionObserver, i18n, lightbox, form validation)
-- Google Fonts (Cal Sans, Instrument Serif, Inter, JetBrains Mono) — chargement non-bloquant
-- Plausible Analytics (RGPD-friendly, no cookies)
-- Zero dépendance, zero framework
-
-## Licence
-
-Code privé — usage commercial réservé.
+Then open http://localhost:8123

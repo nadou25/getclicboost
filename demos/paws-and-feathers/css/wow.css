@@ -1,0 +1,147 @@
+/* Paws & Feathers - "Who's the patient?" hero, team, reviews, footer.
+   Animated properties: transform and opacity only. */
+
+:root {
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-fade: cubic-bezier(.4, 0, .2, 1);
+  --ink: #0A2A26;
+}
+
+/* ---------- Swap groups (rotating word, next-opening chip) ---------- */
+.swap { display: inline-grid; }
+.swap > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(.35em);
+  pointer-events: none;
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+}
+.swap > .is-out { transform: translateY(-.35em); }
+.swap > .is-active { opacity: 1; transform: none; pointer-events: auto; }
+html:not(.js) .swap > :not(.is-active) { display: none; }
+.hero-word { font-size: 1.12em; line-height: .95; }
+.hero-h1 { font-size: clamp(2.5rem, 4.9vw, 4.6rem); }
+
+/* ---------- Hero photo stack ---------- */
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.75rem;
+  background: #BFE3DA;
+  isolation: isolate;
+  box-shadow: 0 1px 2px rgba(10,42,38,.05), 0 22px 48px -22px rgba(10,42,38,.28);
+}
+.hero-frame::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 45%; pointer-events: none; z-index: 2;
+  background: linear-gradient(to top, rgba(10,42,38,.5), rgba(10,42,38,0));
+}
+.hero-pet {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; background: transparent;
+  opacity: 0; transform: scale(1.06);
+  transition: opacity .7s var(--ease-fade), transform 0s linear .7s;
+}
+.hero-pet.is-active {
+  opacity: 1; transform: scale(1); z-index: 1;
+  transition: opacity .7s var(--ease-fade), transform 1.4s var(--ease-fade);
+}
+.hero-pet[data-pet="dog"]    { object-position: 50% 22%; }
+.hero-pet[data-pet="cat"]    { object-position: 50% 40%; }
+
+@media (min-width: 1024px) {
+  .hero-frame {
+    aspect-ratio: auto;
+    height: min(640px, calc(100svh - 250px));
+    min-height: 500px;
+    border-radius: 2.5rem;
+  }
+  .hero-pet[data-pet="dog"]    { object-position: 50% 30%; }
+  .hero-pet[data-pet="cat"]    { object-position: 50% 35%; }
+    }
+
+/* ---------- Segmented control (only with JavaScript) ---------- */
+.pet-switch { display: none; }
+.js .pet-switch {
+  --i: 0;
+  position: absolute; z-index: 3; left: 10px; right: auto; bottom: 10px; width: min(280px, calc(100% - 20px));
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  padding: 4px; border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 1px 3px rgba(16,107,87,.06), 0 12px 32px -12px rgba(16,107,87,.35);
+}
+@media (min-width: 1024px) {
+  .js .pet-switch { left: 16px; right: auto; bottom: 16px; width: 280px; }
+}
+.pet-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px;
+  width: calc((100% - 8px) / 2);
+  border-radius: 999px; background: var(--ink);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform .4s var(--ease-out);
+}
+.pet-btn {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 6px; border-radius: 999px;
+  font: 600 .86rem/1 'Plus Jakarta Sans', ui-sans-serif, system-ui;
+  color: var(--ink); cursor: pointer; background: transparent; border: 0;
+  transition: color 0s linear .15s;
+}
+.pet-btn[aria-pressed="true"] { color: #fff; }
+.pet-btn svg { width: 18px; height: 18px; flex: none; }
+.pet-btn:focus-visible { outline: 3px solid #1FA686; outline-offset: 1px; border-radius: 999px; }
+@media (max-width: 359px) { .pet-btn svg { display: none; } }
+
+.hero-chip { z-index: 4; }
+
+/* ---------- Team ---------- */
+#team { background: #EFE6D2; }
+.team-card { position: relative; transition: transform .4s var(--ease-out); }
+.team-photo {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 1.75rem; background: #DCD6C8;
+}
+.team-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
+  background: transparent; filter: saturate(.92);
+  transform: scale(1); transition: transform .6s ease-out;
+}
+.team-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(10,42,38,.16), rgba(31,166,134,.07));
+  mix-blend-mode: multiply;
+}
+.team-card:hover .team-photo img { transform: scale(1.04); }
+
+/* ---------- Reviews (dark) ---------- */
+#reviews .eyebrow { color: #74D5B7; }
+.review-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  color: #F6F1E6;
+}
+#reviews .test-dot { background: rgba(246,241,230,.32); }
+#reviews .test-dot.is-active { background: #3FBE99; }
+#testimonialTrack > .review-card.is-active { box-shadow: 0 24px 48px -20px rgba(0,0,0,.5); }
+.fq-text {
+  font-size: clamp(1.6rem, 3.4vw, 2.75rem); line-height: 1.15; max-width: 22ch; margin: 0;
+}
+.js .fq { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.js .fq.in { opacity: 1; transform: none; }
+
+/* ---------- CTA photo, footer ---------- */
+.cta-photo { object-position: 60% 40%; }
+.footer-wordmark {
+  margin: 0 0 -.12em; padding: 0 1.25rem; overflow: hidden; white-space: nowrap; text-align: center;
+  font: 800 clamp(3rem, 11.4vw, 11rem)/.85 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -.04em; color: rgba(246,241,230,.06); user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap > *, .hero-pet, .hero-pet.is-active, .pet-thumb, .team-photo img, .team-card { transition: none; }
+  .hero-pet, .hero-pet.is-active { transform: none; }
+  .js .fq { opacity: 1; transform: none; transition: none; }
+  .team-card:hover .team-photo img { transform: none; }
+}

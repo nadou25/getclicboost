@@ -1,0 +1,141 @@
+/* Max Torres: upgrade layer (loaded after the inline page styles) */
+
+:root{
+  --photo-grade:grayscale(1) contrast(1.12) brightness(.8);
+  --veil:linear-gradient(180deg, rgba(10,10,10,.3) 0%, rgba(10,10,10,.2) 40%, rgba(10,10,10,.5) 100%);
+  --ease-out:cubic-bezier(.2,.7,.1,1);
+  --orange-hover:#EA580C;
+}
+
+/* ───────── one grade for every photo ───────── */
+.hero-bg img,
+.about-photo img,
+.program img,
+.tcard .img img,
+.contact-bg img{filter:var(--photo-grade)}
+
+.about-photo img{transition:transform .6s var(--ease-out)}
+.about-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(10,10,10,.1) 0%, rgba(10,10,10,0) 40%, rgba(10,10,10,.82) 100%);
+}
+.about-photo .badge,.about-photo .sig{z-index:2}
+.about-photo:hover img{transform:scale(1.03)}
+
+.contact-bg{opacity:.4}
+
+/* ───────── buttons: solid orange, dark ink ───────── */
+.btn-primary{
+  background:var(--accent);color:var(--accent-ink);
+  transition:transform .15s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.btn-primary:hover{background:var(--orange-hover);color:#0A0A0A;box-shadow:none}
+.nav-links .nav-links-cta{color:var(--accent)}
+
+/* ───────── hero ───────── */
+.hero{padding-bottom:clamp(72px, 10vh, 96px)}
+.hero-top .live::before{box-shadow:none}
+.kinetic .l3 > span{color:#FFFFFF}
+.hero-sub{max-width:52ch}
+.hero-sub strong{color:#fff;-webkit-text-fill-color:#fff;background:none;font-weight:700}
+.counter-strip{margin-top:clamp(28px, 5vh, 56px)}
+.hero-bg img{will-change:transform}
+
+/* ───────── section headers ───────── */
+h2.section-title--sm{font-size:clamp(40px, 6vw, 88px);line-height:.92}
+.section-hd{margin-bottom:clamp(40px, 5vw, 64px)}
+.about-copy .signature{margin-top:32px}
+
+/* ───────── programs ───────── */
+.program{transition:none}
+.program img{transition:transform .6s var(--ease-out)}
+.program:hover img{transform:scale(1.04)}
+.program::before{background:linear-gradient(180deg, rgba(10,10,10,.3) 0%, rgba(10,10,10,.2) 40%, rgba(10,10,10,.88) 100%)}
+.program:hover::before{background:linear-gradient(180deg, rgba(10,10,10,.38) 0%, rgba(10,10,10,.26) 40%, rgba(10,10,10,.92) 100%)}
+@media (max-width:560px){
+  .programs-grid{
+    display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(var(--pad-x) * -1);padding-inline:var(--pad-x);
+    scroll-padding-inline:var(--pad-x);
+  }
+  .programs-grid::-webkit-scrollbar{display:none}
+  .programs-grid .program{flex:0 0 82vw;aspect-ratio:4/5;scroll-snap-align:start}
+  .js .programs-grid .reveal{opacity:1;transform:none}
+  .program .body{left:18px;right:18px;bottom:18px}
+  .program h3{font-size:34px}
+}
+
+/* ───────── method: rail with dots ───────── */
+.steps{border-top:0}
+.step{border-top:1px solid var(--hairline-2)}
+.step::before{
+  content:"";position:absolute;top:-5px;left:0;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+}
+.js .step::before{transform:scale(0);transition:transform .4s var(--ease-out)}
+.js .step.in::before{transform:scale(1)}
+.js .step:nth-child(2)::before{transition-delay:.12s}
+.js .step:nth-child(3)::before{transition-delay:.24s}
+.js .step:nth-child(4)::before{transition-delay:.36s}
+@media (max-width:520px){
+  .steps{border-left:1px solid var(--hairline-2);padding-left:28px}
+  .step{border-top:0;min-height:0;padding:28px 0 32px}
+  .step::before{top:34px;left:-34px}
+}
+
+/* ───────── testimonials ───────── */
+.tcard .img::after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:var(--veil);
+}
+.tcard .img .ba{z-index:2}
+.tcard .result{
+  order:-1;margin:0;text-align:left;
+  font-size:clamp(48px, 5vw, 64px);line-height:.9;
+  background:none;color:var(--accent);-webkit-text-fill-color:var(--accent);
+}
+.tcard .result small{margin-top:8px}
+.tcard q{
+  font-family:var(--body);font-style:normal;font-weight:500;
+  font-size:17px;line-height:1.5;color:#FFFFFF;letter-spacing:0;
+}
+.reviews-bar .g{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;letter-spacing:.01em;color:var(--fg)}
+
+/* ───────── pricing ───────── */
+.tier.featured{box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tier-note{
+  margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;
+}
+.tier.featured .tier-note{color:rgba(10,10,10,.72)}
+
+/* ───────── footer ───────── */
+.footer{padding-bottom:72px}
+.footer-note{margin:20px 0 0;font-size:12px;line-height:1.5;color:var(--fg-muted);max-width:90ch}
+
+/* ───────── phone hero ───────── */
+@media (max-width:560px){
+  .kinetic{font-size:clamp(56px, 17vw, 280px)}
+  .hero-bg::after{
+    background:
+      radial-gradient(ellipse 120% 80% at 50% 50%, transparent 40%, rgba(7,8,9,.55) 100%),
+      linear-gradient(180deg, rgba(7,8,9,.65) 0%, rgba(7,8,9,.2) 30%, rgba(7,8,9,.35) 50%, rgba(7,8,9,.96) 72%),
+      linear-gradient(95deg, rgba(7,8,9,.55) 0%, rgba(7,8,9,0) 70%);
+  }
+}
+
+/* ───────── reduced motion ───────── */
+@media (prefers-reduced-motion:reduce){
+  .hero-bg img{animation:none;transform:scale(1.04)}
+  .js .reveal{opacity:1;transform:none}
+  .js .step::before{transform:none}
+  .program img,.about-photo img{transition:none}
+  .program:hover img,.about-photo:hover img{transform:none}
+}
+
+/* ───────── first screen: keep the demo ribbon clear of content ───────── */
+.kinetic{font-size:clamp(72px, min(15.5vw, 15vh), 280px)}
+@media (max-width:560px){
+  .kinetic{font-size:clamp(56px, 17vw, 280px)}
+  .counter-strip{margin-top:104px}
+}
+.tier.featured .price-num small{-webkit-text-fill-color:rgba(10,10,10,.72);color:rgba(10,10,10,.72)}

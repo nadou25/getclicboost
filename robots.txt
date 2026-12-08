@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clicboost.fr/sitemap.xml
+Sitemap: https://getclicboost.com/sitemap.xml

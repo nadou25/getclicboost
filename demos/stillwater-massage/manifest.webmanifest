@@ -1,0 +1,13 @@
+{
+  "name": "Stillwater Massage Studio",
+  "short_name": "Stillwater",
+  "description": "Boutique massage studio in Old Town Scottsdale, Arizona.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#5A6550",
+  "lang": "en-US",
+  "icons": [
+    { "src": "assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

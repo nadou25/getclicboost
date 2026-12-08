@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Paws &amp; Feathers Veterinary Clinic — Small-Animal &amp; Avian Vet in Portland, OR</title>
+  <meta name="description" content="Paws &amp; Feathers Veterinary Clinic is a small-animal and avian vet in Portland, Oregon. Wellness exams, vaccines, dental care, surgery, digital X-ray and same-day urgent visits." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231FA686'/%3E%3Cg fill='white'%3E%3Ccircle cx='19' cy='28' r='5'/%3E%3Ccircle cx='28' cy='19' r='5'/%3E%3Ccircle cx='38' cy='19' r='5'/%3E%3Ccircle cx='47' cy='28' r='5'/%3E%3Cpath d='M20 44c0-7 5-12 12-12s12 5 12 12c0 5-4 8-12 8s-12-3-12-8z'/%3E%3C/g%3E%3C/svg%3E" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:    ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
+            display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'ui-sans-serif'],
+            serif:   ['"Instrument Serif"', 'ui-serif', 'Georgia'],
+          },
+          colors: {
+            brand: {
+              50:'#EEFAF6', 100:'#D4F3E8', 200:'#A8E7D2', 300:'#74D5B7',
+              400:'#3FBE99', 500:'#1FA686', 600:'#168A6E', 700:'#106B57', 800:'#0C4F42', 900:'#08332B',
+            },
+            alert: { 50:'#FFF4F2', 100:'#FFE4DE', 500:'#E8694A', 600:'#D4553A', 700:'#B8452D' },
+            warm:  { 400:'#F4C2A1', 500:'#E89B73', 600:'#C97A52' },
+            cream: '#F6F1E6',
+            ink:   '#0A2A26',
+            ash:   '#2E3A38',
+            sand:  '#F2EAD6',
+            blush: '#F4C2A1',
+          },
+          boxShadow: {
+            soft:    '0 1px 2px rgba(10,42,38,.04), 0 10px 24px -12px rgba(10,42,38,.12)',
+            card:    '0 1px 2px rgba(10,42,38,.05), 0 22px 48px -22px rgba(10,42,38,.20)',
+            float:   '0 28px 70px -30px rgba(31,166,134,.55)',
+            medical: '0 1px 3px rgba(16,107,87,.06), 0 12px 32px -12px rgba(16,107,87,.18)',
+            alert:   '0 6px 24px -8px rgba(242,111,80,.28)',
+          },
+          borderRadius: { '4xl':'2rem', '5xl':'2.5rem', '6xl':'3rem' },
+          keyframes: {
+            mesh:   { '0%,100%':{transform:'translate(0,0) scale(1)'}, '50%':{transform:'translate(20px,-30px) scale(1.08)'} },
+            float:  { '0%,100%':{transform:'translateY(0px)'}, '50%':{transform:'translateY(-10px)'} },
+          },
+          animation: {
+            mesh1:   'mesh 14s ease-in-out infinite',
+            mesh2:   'mesh 18s ease-in-out infinite reverse',
+            mesh3:   'mesh 22s ease-in-out infinite',
+            float:   'float 6s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload LCP image -->
+  <link rel="preload" as="image" href="img/beagle-portrait.webp" fetchpriority="high">
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/wow.css">
+  <script src="js/wow.js" defer></script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui;
+      color:#0A2A26;
+      background:#F6F1E6;
+      background-image:
+        radial-gradient(at 18% -5%, rgba(31,166,134,.06) 0%, transparent 45%),
+        radial-gradient(at 92% 8%, rgba(244,194,161,.10) 0%, transparent 40%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-size: 16px; line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .font-display { font-family:'Bricolage Grotesque','Plus Jakarta Sans',ui-sans-serif; font-variation-settings: "opsz" 72; }
+    .font-serif-it { font-family:'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+    h1,h2,h3 { font-family:'Bricolage Grotesque','Plus Jakarta Sans',ui-sans-serif; letter-spacing:-0.025em; text-wrap: balance; }
+    h1 { letter-spacing:-0.035em; line-height:1; font-variation-settings:"opsz" 96; }
+    h2 { font-variation-settings:"opsz" 60; line-height:1.04; letter-spacing:-0.035em; }
+    h3 { font-variation-settings:"opsz" 24; letter-spacing:-0.015em; }
+    p { text-wrap: pretty; }
+    .grid > * { min-width: 0; }
+    .eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#106B57; line-height:1; }
+
+    /* ---- Scroll reveal (content stays visible without JS) ---- */
+    .js .rv { opacity:0; transform:translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .js .rv.in { opacity:1; transform:none; }
+
+    /* ---- Animated gradient mesh ---- */
+    .mesh-bg { position:absolute; inset:-15%; pointer-events:none; filter:blur(48px); opacity:.85; z-index:0; contain:layout paint; }
+    .mesh-blob { position:absolute; border-radius:9999px; }
+    @media (max-width:768px){ .mesh-bg{ opacity:.55; filter:blur(40px); } .mesh-bg .animate-mesh2,.mesh-bg .animate-mesh3{ animation:none; opacity:.4; } }
+
+    /* ---- Noise overlay ---- */
+    .noise::after{
+      content:''; position:absolute; inset:0; pointer-events:none; opacity:.06;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+    }
+
+    /* ---- Nav ---- */
+    .nav-link { position:relative; }
+    .nav-link::after {
+      content:''; position:absolute; left:14px; right:14px; bottom:6px; height:2px; background:#1FA686;
+      transform:scaleX(0); transform-origin:left; transition:transform .25s ease; border-radius:2px;
+    }
+    .nav-link:hover::after, .nav-link.active::after { transform:scaleX(1); }
+
+    /* ---- Card lift ---- */
+    .lift { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .3s ease; border:1px solid transparent; }
+    .lift:hover { transform: translateY(-4px); border-color: rgba(31,166,134,.22); box-shadow: 0 1px 2px rgba(10,42,38,.05), 0 28px 48px -20px rgba(31,166,134,.25); }
+    .magnetic { transition: transform .2s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+
+    /* ---- Image reveal (visible by default; enhancement only) ---- */
+    .reveal-img { clip-path: inset(0 0 0 0); }
+    @supports (animation-timeline: view()) {
+      .reveal-img { animation: revealMask linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes revealMask { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    }
+
+    /* ---- Ken burns ---- */
+    .kenburn img { animation: kenburn 18s ease-in-out infinite alternate; will-change: transform; backface-visibility:hidden; }
+    @keyframes kenburn { 0%{transform:scale(1)} 100%{transform:scale(1.07)} }
+    @media (max-width:768px){ .kenburn img{ animation:none; } }
+
+    /* ---- Paw deco ---- */
+    .paw-bg-deco {
+      background-image:
+        radial-gradient(circle at 14% 20%, rgba(255,255,255,.08) 0 6px, transparent 7px),
+        radial-gradient(circle at 86% 78%, rgba(255,255,255,.08) 0 6px, transparent 7px);
+    }
+    .paw-deco { position:absolute; opacity:.08; color:#1FA686; pointer-events:none; }
+
+    .stars i, .stars svg { width:16px; height:16px; }
+
+    /* ---- Inputs ---- */
+    .input {
+      width:100%; padding:.9rem 1rem; border:1px solid #D9E2DE; border-radius:14px; background:white;
+      transition: border-color .25s, box-shadow .25s; font-size:1rem; font-family:inherit; min-height:48px;
+    }
+    .input:focus { outline:none; border-color:#1FA686; box-shadow:0 0 0 4px rgba(31,166,134,.15); }
+    .input.is-invalid { border-color:#C93A3A; box-shadow:0 0 0 3px rgba(201,58,58,.12); }
+    @keyframes slideInCheck { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+    #formSuccess:not(.hidden) { animation: slideInCheck .5s cubic-bezier(.34,1.56,.64,1); }
+
+    :focus-visible { outline: 2px solid #1FA686; outline-offset: 3px; border-radius: 4px; }
+
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+
+    /* ---- Scroll progress bar ---- */
+    #progress {
+      position: fixed; top:0; left:0; height:3px; width:0%;
+      background: linear-gradient(90deg,#3FBE99,#1FA686,#168A6E); z-index: 60;
+    }
+
+    /* ---- Sticky mobile CTA (sits above the demo ribbon) ---- */
+    #stickyRdv { transition: transform .35s cubic-bezier(.2,.7,.2,1); bottom: 3.75rem; }
+    #stickyRdv.hidden-down { transform: translateY(220%); }
+
+    /* ---- Pet picker ---- */
+    .pet-option > div { transition: transform .3s cubic-bezier(.34,1.56,.64,1), border-color .25s, background .25s, box-shadow .25s; }
+    .pet-option input:checked + div { transform: translateY(-2px); }
+    .pet-option input:focus-visible + div { outline: 2px solid #1FA686; outline-offset: 3px; }
+
+    /* ---- Testimonials ---- */
+    .test-dot { position: relative; width:8px; height:8px; border-radius:9999px; background: rgba(46,58,56,.2); transition: all .35s ease; }
+    .test-dot::before { content:''; position:absolute; top:50%; left:50%; transform: translate(-50%,-50%); width:44px; height:44px; }
+    .test-dot.is-active { background:#1FA686; width:26px; }
+    #testimonialTrack > article { transition: opacity .5s, box-shadow .5s; opacity:.8; }
+    #testimonialTrack > article.is-active { opacity:1; box-shadow: 0 1px 3px rgba(16,107,87,.08), 0 24px 48px -16px rgba(16,107,87,.22); }
+
+    .btn-ripple { position:relative; overflow:hidden; }
+    .btn-ripple::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background: radial-gradient(circle at var(--rx,50%) var(--ry,50%), rgba(255,255,255,.45), transparent 50%);
+      opacity:0; transition: opacity .5s ease;
+    }
+    .btn-ripple:active::after { opacity:1; transition: opacity .1s; }
+
+    /* ---- Marquee ---- */
+    .marquee-track { display:flex; gap:3rem; animation: marquee 44s linear infinite; width:max-content; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @media (max-width: 479px) { .marquee-track { font-size: 1.1rem; gap: 2rem; } }
+
+    /* ---- Mobile menu ---- */
+    #mobileMenu { overflow: hidden; transition: max-height .25s ease, opacity .2s ease, transform .2s ease; }
+    .menu-open   { max-height: 600px; transform: translateY(0); opacity:1; pointer-events:auto; }
+    .menu-closed { max-height: 0;     transform: translateY(-10px); opacity:0; pointer-events:none; }
+
+    img { background:#EEFAF6; }
+    footer input[type="email"] { font-size: 1rem; }
+
+    @media (max-width: 359px) { #petPicker .pet-ico { width: 2.75rem; height: 2.75rem; } #petPicker { gap: 0.375rem; } }
+    @media (max-width: 374px) { #stickyRdv { inset-inline: 0.5rem; border-radius: 1rem; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .js .rv { opacity:1 !important; transform:none !important; }
+      .mesh-bg,.kenburn img,.marquee-track,.animate-float,.animate-pulse { animation:none!important; }
+      .reveal-img { clip-path: inset(0 0 0 0) !important; }
+    }
+
+    .hero-h1 { font-size: clamp(2.5rem, 5.6vw, 5rem); }
+    .section-h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+  </style>
+</head>
+<body class="antialiased">
+
+<div id="progress"></div>
+
+<!-- ====================================================== HEADER -->
+<header class="sticky top-0 z-50 bg-cream/85 backdrop-blur-xl border-b border-ink/5">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="h-[72px] flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0" aria-label="Paws &amp; Feathers Veterinary Clinic — home">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-brand-500 text-white shadow-soft">
+          <i data-lucide="paw-print" class="w-5 h-5"></i>
+        </span>
+        <span class="font-display font-extrabold tracking-tight text-[1.12rem] sm:text-[1.2rem] text-ink leading-none">Paws<span class="text-brand-600"> &amp; </span>Feathers</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-[0.92rem] font-medium text-ash whitespace-nowrap" aria-label="Main navigation">
+        <a href="#home"     class="nav-link active px-3.5 py-2 rounded-full">Home</a>
+        <a href="#services" class="nav-link px-3.5 py-2 rounded-full">Services</a>
+        <a href="#about"    class="nav-link px-3.5 py-2 rounded-full">About</a>
+        <a href="#team"     class="nav-link px-3.5 py-2 rounded-full">Our Doctors</a>
+        <a href="#reviews"  class="nav-link px-3.5 py-2 rounded-full">Reviews</a>
+        <a href="#contact"  class="nav-link px-3.5 py-2 rounded-full">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tel:+15035550127" class="hidden md:inline-flex items-center gap-2 text-[0.92rem] font-semibold text-ink hover:text-brand-700 transition px-2 min-h-[44px]">
+          <i data-lucide="phone" class="w-4 h-4 text-brand-600"></i> (503) 555-0127
+        </a>
+        <a href="#contact" class="magnetic btn-ripple hidden sm:inline-flex items-center gap-2 bg-ink hover:bg-brand-700 text-white font-semibold text-[0.92rem] pl-5 pr-4 min-h-[44px] rounded-full shadow-soft transition">
+          Book an appointment <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#contact" class="sm:hidden inline-flex items-center gap-1.5 bg-ink hover:bg-brand-700 text-white font-semibold text-[0.86rem] px-4 min-h-[44px] rounded-full shadow-soft transition">
+          Book <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden w-11 h-11 grid place-items-center rounded-full bg-white border border-black/5 shadow-soft">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="lg:hidden menu-closed pb-5">
+      <nav class="flex flex-col gap-1 text-[0.95rem] font-medium text-ash bg-white rounded-3xl p-3 shadow-card border border-black/5" aria-label="Mobile navigation">
+        <a href="#home"     class="px-4 py-3 rounded-2xl hover:bg-brand-50">Home</a>
+        <a href="#services" class="px-4 py-3 rounded-2xl hover:bg-brand-50">Services</a>
+        <a href="#about"    class="px-4 py-3 rounded-2xl hover:bg-brand-50">About</a>
+        <a href="#team"     class="px-4 py-3 rounded-2xl hover:bg-brand-50">Our Doctors</a>
+        <a href="#reviews"  class="px-4 py-3 rounded-2xl hover:bg-brand-50">Reviews</a>
+        <a href="#contact"  class="px-4 py-3 rounded-2xl hover:bg-brand-50">Contact</a>
+        <a href="tel:+15035550127" class="mt-1 px-4 py-3 rounded-2xl bg-brand-50 text-brand-800 text-center font-semibold">Call (503) 555-0127</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- ====================================================== HERO -->
+  <section id="hero" class="relative overflow-hidden noise">
+    <div class="mesh-bg" aria-hidden="true">
+      <div class="mesh-blob bg-brand-200 w-[480px] h-[480px] top-[-10%] left-[-8%] animate-mesh1"></div>
+      <div class="mesh-blob bg-blush     w-[420px] h-[420px] top-[20%] right-[-10%] animate-mesh2 opacity-60"></div>
+      <div class="mesh-blob bg-brand-100 w-[560px] h-[560px] bottom-[-20%] left-[30%] animate-mesh3"></div>
+      <div class="mesh-blob bg-sand      w-[360px] h-[360px] bottom-[10%] right-[18%] animate-mesh1 opacity-70"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-4 sm:pt-8 lg:pt-10 pb-[72px] sm:pb-16 lg:pb-14">
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-14 items-center">
+
+        <!-- LEFT -->
+        <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col">
+          <span class="order-1 hidden sm:inline-flex self-start items-center gap-2 bg-white/80 backdrop-blur border border-brand-200/60 text-brand-800 text-[0.78rem] font-semibold px-3.5 py-2 rounded-full shadow-soft">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            Small-animal &amp; avian vet · Portland, Oregon
+          </span>
+
+          <h1 class="order-2 hero-h1 mt-1 sm:mt-6 font-extrabold text-ink">
+            Gentle, modern vet care for your <span class="swap hero-word font-serif-it italic text-brand-700" id="heroWords"><span class="is-active" data-pet="dog">dog.</span><span data-pet="cat" aria-hidden="true">cat.</span></span>
+          </h1>
+
+          <p class="order-3 mt-4 sm:mt-7 text-base sm:text-lg text-ash/85 max-w-xl leading-relaxed">
+            Wellness exams, dental care, surgery and same-day urgent visits from doctors who take the time to explain every step.<span class="hidden sm:inline"> Serving Sellwood, Hawthorne, Alberta and beyond.</span>
+          </p>
+
+          <div class="order-4 lg:order-6 mt-4 lg:mt-9 lg:pt-7 lg:border-t border-ink/10 flex items-center gap-3 sm:gap-4 flex-wrap">
+            <div class="flex items-center gap-1 text-amber-500 stars" aria-label="Rated 4.9 out of 5">
+              <i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i>
+            </div>
+            <p class="text-sm text-ash/85"><strong class="text-ink">4.9</strong> average from 1,240 client reviews</p>
+          </div>
+
+          <div class="order-5 lg:order-4 mt-4 lg:mt-8 flex flex-wrap gap-x-3 gap-y-2.5">
+            <a href="#contact" class="magnetic btn-ripple group inline-flex items-center gap-2 bg-ink hover:bg-brand-700 text-white font-semibold pl-6 pr-2.5 min-h-[52px] rounded-full shadow-float transition">
+              Book an appointment
+              <span class="w-8 h-8 grid place-items-center rounded-full bg-brand-700 group-hover:translate-x-0.5 transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+            </a>
+            <a href="tel:+15035550127" class="magnetic inline-flex items-center gap-2 bg-white/80 backdrop-blur hover:bg-white text-ink font-semibold px-5 sm:px-6 min-h-[52px] rounded-full border border-ink/10 shadow-soft transition">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-600"></i>
+              (503) 555-0127
+            </a>
+          </div>
+
+          <p class="order-6 lg:order-5 mt-4 lg:mt-5 text-sm text-ash/85 flex items-center gap-2">
+            <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-brand-600 shrink-0"></i>
+            <span>New clients: first wellness exam just <strong class="text-ink">$49</strong>. Pet insurance accepted.</span>
+          </p>
+        </div>
+
+        <!-- RIGHT : "Who's the patient?" switcher -->
+        <div class="lg:col-span-6 order-1 lg:order-2 relative" id="heroSwitcher">
+          <div class="hero-frame">
+            <img class="hero-pet is-active" data-pet="dog" src="img/beagle-portrait.webp" alt="Smiling beagle on the exam table at Paws &amp; Feathers Veterinary Clinic" width="1122" height="1402" loading="eager" fetchpriority="high" decoding="sync" />
+            <img class="hero-pet" data-pet="cat" src="img/vet-cat-persian.webp" alt="Veterinarian listening to a gray Persian cat with a stethoscope" width="1122" height="1402" loading="lazy" decoding="async" aria-hidden="true" />
+
+            <div class="pet-switch" role="group" aria-label="Who is the patient? Choose a pet">
+              <span class="pet-thumb" aria-hidden="true"></span>
+              <button type="button" class="pet-btn" data-pet="dog" aria-pressed="true"><i data-lucide="dog" aria-hidden="true"></i><span>Dog</span></button>
+              <button type="button" class="pet-btn" data-pet="cat" aria-pressed="false"><i data-lucide="cat" aria-hidden="true"></i><span>Cat</span></button>
+            </div>
+          </div>
+
+          <div class="hero-chip absolute left-3 top-3 lg:-left-8 lg:top-12 bg-white rounded-2xl p-2.5 pr-3.5 lg:p-4 shadow-medical flex items-center gap-2.5 lg:gap-3 max-w-[260px] animate-float">
+            <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-xl bg-brand-50 grid place-items-center text-brand-700 shrink-0">
+              <i data-lucide="calendar-clock" class="w-4 h-4 lg:w-5 lg:h-5"></i>
+            </div>
+            <div>
+              <p class="text-[0.66rem] lg:text-[0.7rem] uppercase tracking-wider font-semibold text-ash/80">Next opening</p>
+              <p class="swap text-[0.8rem] lg:text-sm font-bold text-ink whitespace-nowrap" aria-live="polite" id="heroChip"><span class="is-active" data-pet="dog">Today · 2:30 PM</span><span data-pet="cat" aria-hidden="true">Today · 4:15 PM</span></p>
+            </div>
+          </div>
+
+          <div class="hidden md:block absolute -top-6 -right-4 w-40 h-48 rounded-3xl overflow-hidden border-[6px] border-cream shadow-card rotate-[6deg]">
+            <img src="img/vet-tablet.webp" alt="Veterinarian reviewing a chart on a tablet beside a Shih Tzu" class="w-full h-full object-cover object-center" loading="lazy" decoding="async" width="1122" height="1402"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom marquee -->
+    <div class="relative bg-ink text-cream/95 overflow-hidden py-4 border-y border-brand-700/40" aria-label="Wellness exams, vaccines, dental care, surgery, digital X-ray, bird and exotic care">
+      <div class="marquee-track text-2xl sm:text-3xl font-display font-semibold">
+        <span class="flex items-center gap-12 px-6">
+          <span>Wellness exams</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span>Vaccines</span><i data-lucide="feather" class="w-6 h-6 text-brand-400"></i>
+          <span>Dental care</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span>Surgery</span><i data-lucide="feather" class="w-6 h-6 text-brand-400"></i>
+          <span>Digital X-ray</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span class="font-serif-it text-brand-300">Bird &amp; exotic care</span><i data-lucide="feather" class="w-6 h-6 text-brand-400"></i>
+        </span>
+        <span class="flex items-center gap-12 px-6" aria-hidden="true">
+          <span>Wellness exams</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span>Vaccines</span><i data-lucide="feather" class="w-6 h-6 text-brand-400"></i>
+          <span>Dental care</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span>Surgery</span><i data-lucide="feather" class="w-6 h-6 text-brand-400"></i>
+          <span>Digital X-ray</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span class="font-serif-it text-brand-300">Bird &amp; exotic care</span><i data-lucide="feather" class="w-6 h-6 text-brand-400"></i>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== SERVICES -->
+  <section id="services" class="relative py-16 sm:py-20 lg:py-28 overflow-hidden">
+    <i data-lucide="paw-print" class="paw-deco w-20 h-20 right-[3%] top-[8%] -rotate-12" aria-hidden="true"></i>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 lg:mb-18 rv">
+        <div>
+          <span class="eyebrow">Our services</span>
+          <h2 class="section-h2 mt-4 font-extrabold text-ink max-w-2xl">Everything your pet needs, under one roof.</h2>
+        </div>
+        <p class="lg:max-w-sm text-ash/80 text-[1.02rem]">From the first puppy visit to senior care and complex surgery, one team knows your pet's whole story.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8">
+
+        <!-- BIG CARD -->
+        <article class="lg:col-span-7 relative rounded-[2rem] overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-brand-700 text-white p-8 sm:p-10 lg:p-12 paw-bg-deco lift rv">
+          <div class="grid sm:grid-cols-5 gap-8 items-center relative z-10">
+            <div class="sm:col-span-3">
+              <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i> Annual Wellness Plan
+              </span>
+              <h3 class="mt-5 text-3xl sm:text-[2.3rem] font-extrabold leading-[1.04]">
+                One simple monthly price for a healthy year.
+              </h3>
+              <div class="w-16 h-px bg-white/40 mt-5" aria-hidden="true"></div>
+              <p class="mt-3 text-white/90 leading-relaxed">Two wellness exams, core vaccines, parasite screening and annual bloodwork, plus 10% off dental care and diagnostics. Plans start at $34 a month.</p>
+              <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a href="#contact" class="magnetic inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-5 min-h-[48px] rounded-full hover:bg-cream transition" data-reason="Wellness exam">
+                  Ask about the plan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <span class="inline-flex items-center gap-2 text-white/90 text-sm font-semibold"><i data-lucide="shield-check" class="w-4 h-4"></i> Pet insurance accepted</span>
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-float">
+                <img src="img/vet-cat-persian.webp" alt="Veterinarian listening to a gray Persian cat with a stethoscope" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1122" height="1402" />
+              </div>
+            </div>
+          </div>
+          <i data-lucide="paw-print" class="absolute -bottom-6 -right-6 w-40 h-40 text-white/10" aria-hidden="true"></i>
+        </article>
+
+        <!-- MINI CARDS -->
+        <div class="lg:col-span-5 grid sm:grid-cols-2 gap-5">
+          <article class="bg-white rounded-3xl p-6 shadow-medical lift rv">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center mb-5"><i data-lucide="baby" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-ink">Puppy &amp; kitten visits</h3>
+            <p class="text-sm text-ash/80 mt-2 leading-relaxed">First exams, vaccine series and growth checks, with a calm start for every new family member.</p>
+            <a href="#contact" data-reason="Wellness exam" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:gap-2 transition-all min-h-[44px]">Book a first visit <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article class="bg-white rounded-3xl p-6 shadow-medical lift rv">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center mb-5"><i data-lucide="syringe" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-ink">Vaccines</h3>
+            <p class="text-sm text-ash/80 mt-2 leading-relaxed">Core and lifestyle vaccines on a schedule that fits your pet, with text reminders.</p>
+            <a href="#contact" data-reason="Vaccines" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:gap-2 transition-all min-h-[44px]">Schedule vaccines <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article class="bg-white rounded-3xl p-6 shadow-medical lift rv">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center mb-5"><i data-lucide="scissors" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg text-ink">Surgery &amp; spay/neuter</h3>
+            <p class="text-sm text-ash/80 mt-2 leading-relaxed">A modern surgical suite, monitored anesthesia and pain control. Written estimate before every procedure.</p>
+            <a href="#contact" data-reason="Surgery / spay-neuter" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:gap-2 transition-all min-h-[44px]">Request an estimate <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article class="bg-gradient-to-br from-alert-500 to-alert-700 text-white rounded-3xl p-6 shadow-alert lift relative overflow-hidden rv">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 text-white grid place-items-center mb-5"><i data-lucide="siren" class="w-6 h-6"></i></div>
+            <h3 class="font-bold text-lg">Same-day urgent visits</h3>
+            <p class="text-sm text-white/90 mt-2 leading-relaxed">Sick or injured? Call and we'll fit you in the same day whenever we can.</p>
+            <a href="tel:+15035550127" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white bg-white/15 hover:bg-white/25 px-4 min-h-[44px] rounded-full transition-all">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i> (503) 555-0127
+            </a>
+            <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-white/10" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- More services -->
+      <ul class="mt-6 lg:mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 rv">
+        <li class="flex items-start gap-4 bg-white/70 border border-ink/5 rounded-3xl p-5">
+          <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+          <div><p class="font-bold text-ink">Dental care</p><p class="text-sm text-ash/80 mt-1">Cleanings, extractions and at-home plans.</p></div>
+        </li>
+        <li class="flex items-start gap-4 bg-white/70 border border-ink/5 rounded-3xl p-5">
+          <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="microscope" class="w-5 h-5"></i></span>
+          <div><p class="font-bold text-ink">X-ray &amp; in-house lab</p><p class="text-sm text-ash/80 mt-1">Digital imaging and bloodwork, often same day.</p></div>
+        </li>
+        <li class="flex items-start gap-4 bg-brand-50 border border-brand-200 rounded-3xl p-5">
+          <span class="w-11 h-11 rounded-2xl bg-white text-brand-700 grid place-items-center shrink-0"><i data-lucide="feather" class="w-5 h-5"></i></span>
+          <div><p class="font-bold text-ink">Bird &amp; exotic care</p><p class="text-sm text-ash/80 mt-1">Parrots, rabbits, reptiles and small mammals.</p></div>
+        </li>
+        <li class="flex items-start gap-4 bg-white/70 border border-ink/5 rounded-3xl p-5">
+          <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="pill" class="w-5 h-5"></i></span>
+          <div><p class="font-bold text-ink">Prescription refills</p><p class="text-sm text-ash/80 mt-1">Request online or by phone. Ready in 1 business day.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================================================== ABOUT -->
+  <section id="about" class="relative py-16 sm:py-20 lg:py-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+
+        <div class="lg:col-span-5 relative rv">
+          <div class="relative aspect-[4/5] rounded-[2.25rem] overflow-hidden shadow-card kenburn">
+            <img class="reveal-img w-full h-full object-cover" src="img/team-duo.webp" alt="Two veterinarians in scrubs with a Golden Retriever and a gray cat" loading="lazy" decoding="async" width="1122" height="1402" />
+          </div>
+          <div class="hidden sm:block absolute -bottom-10 -right-6 w-48 h-48 rounded-3xl overflow-hidden shadow-card border-[6px] border-cream -rotate-6">
+            <img src="img/clinic-facade.webp" alt="Bright, modern front entrance of Paws &amp; Feathers Veterinary Clinic" class="w-full h-full object-cover" loading="lazy" decoding="async" width="192" height="192"/>
+          </div>
+          <div class="absolute -top-6 -left-4 sm:-left-6 w-28 h-28 bg-brand-500 text-white rounded-full grid place-items-center text-center shadow-float animate-float">
+            <div>
+              <p class="font-display text-3xl font-extrabold leading-none">15+</p>
+              <p class="text-[0.62rem] uppercase tracking-[0.14em] mt-1.5 leading-tight">years in<br/>Portland</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rv">
+          <span class="eyebrow">About us</span>
+          <h2 class="section-h2 mt-4 font-extrabold text-ink max-w-xl">
+            15 years caring for Portland's <span class="font-serif-it italic text-brand-600">best friends.</span>
+          </h2>
+          <p class="mt-6 text-ash/85 leading-relaxed text-[1.04rem] max-w-xl">
+            Dr. Maya Ellison opened Paws &amp; Feathers on SE Hawthorne in 2010 with a simple idea: a vet visit should be calm, clear and kind. Today our doctors and technicians cover internal medicine, surgery, dentistry, behavior and avian care under one roof.
+          </p>
+
+          <ul class="mt-7 grid sm:grid-cols-2 gap-3 text-sm">
+            <li class="flex items-center gap-2.5 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0"></i> Digital X-ray on site</li>
+            <li class="flex items-center gap-2.5 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0"></i> In-house diagnostic lab</li>
+            <li class="flex items-center gap-2.5 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0"></i> Separate dog and cat waiting areas</li>
+            <li class="flex items-center gap-2.5 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0"></i> Pet insurance accepted</li>
+          </ul>
+
+          <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-6">
+            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft">
+              <p class="font-display text-4xl sm:text-5xl font-extrabold text-brand-600 tracking-tight">4</p>
+              <p class="text-xs sm:text-sm text-ash/80 mt-1 font-medium">Doctors<br/>on staff</p>
+            </div>
+            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft">
+              <p class="font-display text-4xl sm:text-5xl font-extrabold text-brand-600 tracking-tight">24k+</p>
+              <p class="text-xs sm:text-sm text-ash/80 mt-1 font-medium">Pets<br/>cared for</p>
+            </div>
+            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft">
+              <p class="font-display text-4xl sm:text-5xl font-extrabold text-brand-600 tracking-tight">98%</p>
+              <p class="text-xs sm:text-sm text-ash/80 mt-1 font-medium">Clients who<br/>recommend us</p>
+            </div>
+          </div>
+
+          <p class="mt-8 text-sm text-ash/85 flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+            <span><strong class="text-ink">Neighborhoods we serve:</strong> Sellwood, Hawthorne, Alberta, Pearl District, Lake Oswego and Beaverton.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== TEAM -->
+  <section id="team" class="py-16 sm:py-20 lg:py-28 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+      <div class="text-center max-w-2xl mx-auto rv">
+        <span class="eyebrow">Our doctors</span>
+        <h2 class="section-h2 mt-4 font-extrabold text-ink">Faces your pets <span class="font-serif-it italic text-brand-700">know.</span></h2>
+        <p class="mt-5 text-ash/80 text-[1.02rem]">Four doctors of veterinary medicine and twelve technicians and care staff, with one shared goal: calm, confident visits.</p>
+      </div>
+
+      <div class="team-row mt-12 lg:mt-14 grid grid-flow-col auto-cols-[78%] gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 sm:mx-0 sm:px-0 sm:scroll-pl-0 sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4 sm:gap-6">
+        <article class="team-card group snap-start bg-white rounded-[1.75rem] overflow-hidden shadow-medical rv">
+          <div class="team-photo"><img src="img/team-maya.webp" alt="Dr. Maya Ellison, DVM" loading="lazy" decoding="async"/></div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-ink">Dr. Maya Ellison, DVM</h3>
+            <p class="text-brand-700 text-sm font-semibold mt-0.5">Internal medicine · Medical director</p>
+            <p class="mt-3 text-sm text-ash/80 leading-relaxed">Founded the clinic in 2010. Especially devoted to cats and senior pets.</p>
+          </div>
+        </article>
+
+        <article class="team-card group snap-start bg-white rounded-[1.75rem] overflow-hidden shadow-medical rv">
+          <div class="team-photo"><img src="img/team-daniel.webp" alt="Dr. Daniel Brooks, DVM" loading="lazy" decoding="async"/></div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-ink">Dr. Daniel Brooks, DVM</h3>
+            <p class="text-brand-700 text-sm font-semibold mt-0.5">Surgery · Orthopedics</p>
+            <p class="mt-3 text-sm text-ash/80 leading-relaxed">Soft-tissue and orthopedic surgery, with a gentle focus on recovery.</p>
+          </div>
+        </article>
+
+        <article class="team-card group snap-start bg-white rounded-[1.75rem] overflow-hidden shadow-medical rv">
+          <div class="team-photo"><img src="img/team-priya.webp" alt="Dr. Peter Raman, DVM" loading="lazy" decoding="async"/></div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-ink">Dr. Peter Raman, DVM</h3>
+            <p class="text-brand-700 text-sm font-semibold mt-0.5">Avian &amp; exotic medicine</p>
+            <p class="mt-3 text-sm text-ash/80 leading-relaxed">Parrots, rabbits, reptiles and small mammals are his everyday patients.</p>
+          </div>
+        </article>
+
+        <article class="team-card group snap-start bg-white rounded-[1.75rem] overflow-hidden shadow-medical rv">
+          <div class="team-photo"><img src="img/team-hannah.webp" alt="Dr. Henry Kowalski, DVM" loading="lazy" decoding="async"/></div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-ink">Dr. Henry Kowalski, DVM</h3>
+            <p class="text-brand-700 text-sm font-semibold mt-0.5">Dental care · Behavior</p>
+            <p class="mt-3 text-sm text-ash/80 leading-relaxed">Helps anxious pets feel safe and keeps every smile healthy.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== REVIEWS -->
+  <section id="reviews" class="py-16 sm:py-20 lg:py-28 bg-ink text-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-12 rv">
+        <div>
+          <span class="eyebrow">Client reviews</span>
+          <h2 class="section-h2 mt-4 font-extrabold text-cream max-w-xl">Portland pet parents <span class="font-serif-it italic text-brand-300">trust us.</span></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevT" aria-label="Previous review" class="w-12 h-12 grid place-items-center rounded-full bg-white text-ink shadow-soft hover:bg-brand-50 transition"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button id="nextT" aria-label="Next review" class="w-12 h-12 grid place-items-center rounded-full bg-brand-500 text-white shadow-soft hover:bg-brand-400 transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+
+      <figure class="fq mb-10 lg:mb-14">
+        <blockquote class="fq-text font-serif-it text-cream">&ldquo;It took years to find a vet who truly understands birds.&rdquo;</blockquote>
+        <figcaption class="mt-4 text-sm text-cream/70">Claire L. · Lake Oswego</figcaption>
+      </figure>
+
+      <div id="testimonialTrack" class="grid grid-flow-col auto-cols-[88%] sm:auto-cols-[60%] lg:auto-cols-[32%] gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3 -mx-2 px-2 scroll-smooth rv">
+        <article class="review-card snap-start rounded-3xl p-7 flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-cream leading-relaxed">Mochi is usually a nervous wreck at the vet. Dr. Ellison sat on the floor with her, and we had a diagnosis the next day. We felt completely heard.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-white/10">
+            <span class="w-12 h-12 rounded-full bg-brand-100 text-brand-800 font-bold grid place-items-center shrink-0" aria-hidden="true">MD</span>
+            <div class="flex-1">
+              <p class="font-bold text-cream text-sm">Marissa D. · Sellwood</p>
+              <p class="text-xs text-cream/70">Mochi · Domestic shorthair</p>
+            </div>
+            <div class="flex items-center text-amber-400 stars" aria-label="5 out of 5 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+
+        <article class="review-card snap-start rounded-3xl p-7 flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-cream leading-relaxed">Dr. Brooks repaired our lab's torn ACL. Clear estimate up front, an update call every evening, and a staff that never rushed us.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-white/10">
+            <span class="w-12 h-12 rounded-full bg-brand-100 text-brand-800 font-bold grid place-items-center shrink-0" aria-hidden="true">JP</span>
+            <div class="flex-1">
+              <p class="font-bold text-cream text-sm">Julian P. · Alberta Arts</p>
+              <p class="text-xs text-cream/70">Tibo · Labrador retriever</p>
+            </div>
+            <div class="flex items-center text-amber-400 stars" aria-label="5 out of 5 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+
+        <article class="review-card snap-start rounded-3xl p-7 flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-cream leading-relaxed">It took years to find a vet who truly understands birds. Dr. Raman is thorough and patient with our cockatiel, and the clinic feels calm.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-white/10">
+            <span class="w-12 h-12 rounded-full bg-brand-100 text-brand-800 font-bold grid place-items-center shrink-0" aria-hidden="true">CL</span>
+            <div class="flex-1">
+              <p class="font-bold text-cream text-sm">Claire L. · Lake Oswego</p>
+              <p class="text-xs text-cream/70">Kiwi · Cockatiel</p>
+            </div>
+            <div class="flex items-center text-amber-400 stars" aria-label="5 out of 5 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+
+        <article class="review-card snap-start rounded-3xl p-7 flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-cream leading-relaxed">Iggy swallowed a toy on a Saturday afternoon. They saw us within the hour, kept us informed, and he was home by dinner. We recommend them to everyone.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-white/10">
+            <span class="w-12 h-12 rounded-full bg-brand-100 text-brand-800 font-bold grid place-items-center shrink-0" aria-hidden="true">SM</span>
+            <div class="flex-1">
+              <p class="font-bold text-cream text-sm">Sam M. · Beaverton</p>
+              <p class="text-xs text-cream/70">Iggy · Border collie</p>
+            </div>
+            <div class="flex items-center text-amber-400 stars" aria-label="5 out of 5 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-6 flex items-center justify-center gap-2.5" id="testimonialDots" role="group" aria-label="Review pagination">
+        <button type="button" class="test-dot is-active" aria-label="Review 1" data-idx="0"></button>
+        <button type="button" class="test-dot" aria-label="Review 2" data-idx="1"></button>
+        <button type="button" class="test-dot" aria-label="Review 3" data-idx="2"></button>
+        <button type="button" class="test-dot" aria-label="Review 4" data-idx="3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== CTA -->
+  <section class="py-16 sm:py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-brand-700 via-brand-500 to-brand-600 text-white shadow-card paw-bg-deco rv">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 relative z-10">
+            <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+              <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i> New client offer · $49 first exam
+            </span>
+            <h2 class="section-h2 mt-5 font-extrabold">Ready to book your pet's visit?</h2>
+            <p class="mt-5 text-white/90 max-w-xl text-[1.04rem]">Request a time in under two minutes. We'll confirm by text, and we welcome birds and exotic pets, too.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" class="magnetic inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-6 min-h-[52px] rounded-full hover:bg-cream transition shadow-soft">
+                Book an appointment <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="tel:+15035550127" class="inline-flex items-center gap-2 text-white font-semibold px-6 min-h-[52px] rounded-full border border-white/40 hover:bg-white/10 transition">
+                <i data-lucide="phone" class="w-4 h-4"></i> (503) 555-0127
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 relative min-h-[280px] overflow-hidden">
+            <img src="img/reception-golden.webp" alt="Golden Retriever being greeted at the front desk of the clinic"
+              class="cta-photo absolute inset-0 w-full h-full object-cover lg:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)]"
+              loading="lazy" decoding="async" width="1122" height="1402" />
+            <div class="lg:hidden absolute inset-0 bg-gradient-to-t from-brand-700/65 via-brand-600/15 to-transparent"></div>
+            <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-brand-600 via-brand-600/35 to-transparent" style="width:62%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== CONTACT -->
+  <section id="contact" class="py-16 sm:py-20 lg:py-28 bg-cream/70 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5 rv">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-h2 mt-4 font-extrabold text-ink max-w-md">Book a visit <span class="font-serif-it italic text-brand-700">today.</span></h2>
+        <p class="mt-5 text-ash/80 text-[1.02rem] max-w-md">Send a request and we'll confirm within one business day, often within two hours. For urgent concerns, please call.</p>
+
+        <ul class="mt-8 space-y-4 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+            <div><p class="font-semibold text-ink">2418 SE Hawthorne Blvd</p><p class="text-ash/80">Portland, OR 97214</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></span>
+            <div><a href="tel:+15035550127" class="font-semibold text-ink hover:text-brand-700">(503) 555-0127</a><p class="text-ash/80">Call or <a href="sms:+15035550127" class="underline underline-offset-2 hover:text-brand-700">text us</a></p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></span>
+            <div><a href="mailto:care@pawsandfeathers.example" class="font-semibold text-ink hover:text-brand-700">care@pawsandfeathers.example</a><p class="text-ash/80">Replies within one business day</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="clock" class="w-4 h-4"></i></span>
+            <div><p class="font-semibold text-ink">Mon–Fri 8 AM–6 PM</p><p class="text-ash/80">Sat 9 AM–4 PM · Sun closed</p></div>
+          </li>
+        </ul>
+        <p class="mt-6 text-xs text-ash/80 max-w-md">After hours, call and we'll point you to a nearby 24-hour emergency hospital.</p>
+
+        <div class="mt-8 rounded-3xl overflow-hidden border border-ink/10 shadow-soft bg-white">
+          <iframe title="Map of Portland, Oregon" src="https://www.google.com/maps?q=Portland,+OR&output=embed&amp;hl=en" width="600" height="220" class="w-full h-[220px] block" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <form id="contactForm" class="lg:col-span-7 bg-white rounded-[2rem] p-7 sm:p-10 shadow-card rv" novalidate>
+        <h3 class="text-2xl font-extrabold text-ink">Request an appointment</h3>
+        <p class="text-sm text-ash/80 mt-1">We'll text or call to confirm your time.</p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <label class="block"><span class="text-xs font-semibold text-ash">Your name</span>
+            <input required name="name" type="text" autocomplete="name" class="input mt-1.5" placeholder="Jordan Ellis" /></label>
+          <label class="block"><span class="text-xs font-semibold text-ash">Phone</span>
+            <input required name="phone" type="tel" autocomplete="tel" class="input mt-1.5" placeholder="(503) 555-0100" /></label>
+          <label class="block sm:col-span-2"><span class="text-xs font-semibold text-ash">Email</span>
+            <input required name="email" type="email" autocomplete="email" class="input mt-1.5" placeholder="jordan@example.com" /></label>
+
+          <fieldset class="block sm:col-span-2">
+            <legend class="text-xs font-semibold text-ash mb-2.5">Pet type</legend>
+            <div id="petPicker" class="grid grid-cols-4 gap-2.5 sm:gap-3" role="radiogroup" aria-label="Pet type">
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Dog" class="sr-only peer" checked>
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 p-3 flex flex-col items-center text-center gap-2 hover:border-brand-300">
+                  <span class="pet-ico w-14 h-14 rounded-full bg-brand-100 text-brand-700 grid place-items-center"><i data-lucide="dog" class="w-6 h-6"></i></span>
+                  <span class="text-[0.8rem] font-semibold text-ink">Dog</span>
+                </div>
+              </label>
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Cat" class="sr-only peer">
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 p-3 flex flex-col items-center text-center gap-2 hover:border-brand-300">
+                  <span class="pet-ico w-14 h-14 rounded-full bg-brand-100 text-brand-700 grid place-items-center"><i data-lucide="cat" class="w-6 h-6"></i></span>
+                  <span class="text-[0.8rem] font-semibold text-ink">Cat</span>
+                </div>
+              </label>
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Bird" class="sr-only peer">
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 p-3 flex flex-col items-center text-center gap-2 hover:border-brand-300">
+                  <span class="pet-ico w-14 h-14 rounded-full bg-brand-100 text-brand-700 grid place-items-center"><i data-lucide="bird" class="w-6 h-6"></i></span>
+                  <span class="text-[0.8rem] font-semibold text-ink">Bird</span>
+                </div>
+              </label>
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Exotic / other" class="sr-only peer">
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 p-3 flex flex-col items-center text-center gap-2 hover:border-brand-300">
+                  <span class="pet-ico w-14 h-14 rounded-full bg-brand-100 text-brand-700 grid place-items-center"><i data-lucide="rabbit" class="w-6 h-6"></i></span>
+                  <span class="text-[0.8rem] font-semibold text-ink">Exotic</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="block"><span class="text-xs font-semibold text-ash">Reason for visit</span>
+            <select name="reason" class="input mt-1.5">
+              <option>Wellness exam</option><option>Vaccines</option><option>Dental care</option><option>Surgery / spay-neuter</option><option>Bird or exotic visit</option><option>Urgent same-day visit</option><option>Prescription refill</option>
+            </select></label>
+          <label class="block"><span class="text-xs font-semibold text-ash">New or existing client?</span>
+            <select name="known" class="input mt-1.5"><option>New client (first visit)</option><option>Existing client</option></select></label>
+          <label class="block sm:col-span-2"><span class="text-xs font-semibold text-ash">Preferred date &amp; time</span>
+            <input name="date" type="datetime-local" class="input mt-1.5" /></label>
+          <label class="block sm:col-span-2"><span class="text-xs font-semibold text-ash">Message (optional)</span>
+            <textarea name="message" rows="4" class="input mt-1.5" placeholder="Tell us about your pet's symptoms or what you'd like to discuss…"></textarea></label>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-xs text-ash/80 max-w-sm">We'll only use your details to schedule your visit.</p>
+          <button type="submit" class="magnetic inline-flex items-center justify-center gap-2 bg-ink hover:bg-brand-700 text-white font-semibold px-6 min-h-[52px] rounded-full shadow-float transition">
+            Send request <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p id="formError" class="hidden mt-5 text-sm text-red-700" role="alert">Please fill in your name, phone and a valid email.</p>
+        <div id="formSuccess" class="hidden mt-5 p-4 rounded-2xl bg-brand-50 border border-brand-100 text-brand-800 text-sm flex items-center gap-2" role="status">
+          <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+          <span>Thanks — this is a demo, so nothing was sent.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================== FOOTER -->
+<footer class="bg-ink text-cream/85 relative overflow-hidden">
+  <i data-lucide="paw-print" class="paw-deco w-32 h-32 right-[3%] bottom-[6%] text-brand-300/15" aria-hidden="true"></i>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20 relative">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <a href="#home" class="flex items-center gap-2.5" aria-label="Paws &amp; Feathers Veterinary Clinic — back to top">
+          <span class="w-10 h-10 rounded-2xl bg-brand-500 text-white grid place-items-center"><i data-lucide="paw-print" class="w-5 h-5"></i></span>
+          <span class="font-display font-extrabold text-white tracking-tight text-[1.18rem]">Paws &amp; Feathers</span>
+        </a>
+        <p class="mt-5 text-white/70 leading-relaxed max-w-sm">Independent small-animal and avian veterinary clinic in Portland, Oregon, since 2010. Calm visits and clear plans.</p>
+
+        <form id="newsletterForm" class="mt-6 flex items-center gap-2 bg-white/10 rounded-full p-1.5 max-w-sm">
+          <input type="email" required placeholder="Your email" class="flex-1 min-w-0 bg-transparent placeholder:text-white/60 text-white text-sm px-4 py-2 focus:outline-none" aria-label="Email for pet care tips" />
+          <button type="submit" class="bg-brand-700 hover:bg-brand-600 transition text-white text-sm font-semibold px-4 min-h-[44px] rounded-full">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="mt-3 text-xs text-white/60" role="status">Seasonal pet care tips. Unsubscribe anytime.</p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4">Services</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#services" class="text-white/75 hover:text-white transition">Wellness exams</a></li>
+          <li><a href="#services" class="text-white/75 hover:text-white transition">Vaccines</a></li>
+          <li><a href="#services" class="text-white/75 hover:text-white transition">Dental care</a></li>
+          <li><a href="#services" class="text-white/75 hover:text-white transition">Surgery</a></li>
+          <li><a href="#services" class="text-white/75 hover:text-white transition">Bird &amp; exotic care</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4">Clinic</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#about"   class="text-white/75 hover:text-white transition">About us</a></li>
+          <li><a href="#team"    class="text-white/75 hover:text-white transition">Our doctors</a></li>
+          <li><a href="#reviews" class="text-white/75 hover:text-white transition">Reviews</a></li>
+          <li><a href="#contact" class="text-white/75 hover:text-white transition">Book a visit</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4">Hours</h4>
+        <ul class="space-y-2.5 text-sm text-white/75">
+          <li>Mon–Fri<br/>8 AM–6 PM</li>
+          <li>Sat<br/>9 AM–4 PM</li>
+          <li>Sun closed</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4">Contact</h4>
+        <ul class="space-y-2.5 text-sm text-white/75">
+          <li>2418 SE Hawthorne Blvd<br/>Portland, OR 97214</li>
+          <li><a href="tel:+15035550127" class="hover:text-white transition">(503) 555-0127</a></li>
+          <li><a href="mailto:care@pawsandfeathers.example" class="hover:text-white transition break-all">care@pawsandfeathers.example</a></li>
+        </ul>
+        <div class="mt-5 flex items-center gap-2">
+          <a href="#home" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 hover:bg-brand-500 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#home" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 hover:bg-brand-500 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <p class="text-xs text-white/60">© 2026 Paws &amp; Feathers Veterinary Clinic. All rights reserved.</p>
+      <p class="text-xs text-white/60">Pet insurance accepted · Prescription refills available</p>
+    </div>
+    <p class="mt-4 text-xs text-white/60 max-w-3xl">Demo site. People and places shown are illustrative and not affiliated with this fictional business.</p>
+  </div>
+  <p class="footer-wordmark" aria-hidden="true">Paws &amp; Feathers</p>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<a id="stickyRdv" href="#contact" class="lg:hidden hidden-down fixed inset-x-3 z-40 flex items-center justify-center gap-2 bg-ink text-white font-semibold rounded-2xl shadow-[0_-4px_24px_rgba(10,42,38,.18),0_18px_40px_-12px_rgba(10,42,38,.45)]" style="min-height:52px">
+  <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-300"></i>
+  Book an appointment
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  if (window.lucide) lucide.createIcons();
+
+  const isTouch = matchMedia('(hover: none)').matches;
+  const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal — content shows even if this never runs (no .js gating without it)
+  const rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !prefersReduce) {
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    rv.forEach(el => revObs.observe(el));
+    setTimeout(() => rv.forEach(el => el.classList.add('in')), 4000);
+  } else {
+    rv.forEach(el => el.classList.add('in'));
+  }
+
+  // Scroll progress
+  const progress = document.getElementById('progress');
+  function updateProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function setMenu(open) {
+    mobileMenu.classList.toggle('menu-open', open);
+    mobileMenu.classList.toggle('menu-closed', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Active nav on scroll
+  const sections = ['home','services','about','team','reviews','contact'];
+  const navLinks = document.querySelectorAll('header .nav-link');
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+
+  // Magnetic buttons
+  if (!isTouch && !prefersReduce) {
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      let raf = null, rect = null;
+      btn.addEventListener('mouseenter', () => { rect = btn.getBoundingClientRect(); });
+      btn.addEventListener('mousemove', e => {
+        if (raf || !rect) return;
+        raf = requestAnimationFrame(() => {
+          const x = e.clientX - rect.left - rect.width/2;
+          const y = e.clientY - rect.top  - rect.height/2;
+          btn.style.transform = `translate3d(${x*0.15}px,${y*0.25}px,0)`;
+          raf = null;
+        });
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; rect = null; });
+    });
+  }
+
+  // Ripple coordinates
+  document.querySelectorAll('.btn-ripple').forEach(btn => {
+    btn.addEventListener('mousedown', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--rx', (e.clientX - r.left) + 'px');
+      btn.style.setProperty('--ry', (e.clientY - r.top)  + 'px');
+    });
+  });
+
+  // Pre-select reason from service links
+  document.querySelectorAll('[data-reason]').forEach(a => a.addEventListener('click', () => {
+    const sel = document.querySelector('[name="reason"]');
+    const opt = sel && Array.from(sel.options).find(o => o.text === a.dataset.reason);
+    if (opt) sel.value = opt.value;
+  }));
+
+  // Sticky mobile CTA
+  const sticky = document.getElementById('stickyRdv');
+  if (sticky) {
+    const hero = document.querySelector('main > section');
+    const heroObs = new IntersectionObserver(entries => {
+      entries.forEach(e => sticky.classList.toggle('hidden-down', e.isIntersecting));
+    }, { rootMargin: '-30% 0px 0px 0px' });
+    if (hero) heroObs.observe(hero);
+    const contact = document.getElementById('contact');
+    if (contact) {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) sticky.classList.add('hidden-down'); });
+      }, { threshold: 0.15 }).observe(contact);
+    }
+  }
+
+  // Reviews carousel
+  const track = document.getElementById('testimonialTrack');
+  const dotsWrap = document.getElementById('testimonialDots');
+  const cards = track ? Array.from(track.children) : [];
+  const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
+  let testIdx = 0, autoTimer = null;
+  const AUTO_MS = 5500;
+
+  function setActive(idx) {
+    testIdx = (idx + cards.length) % cards.length;
+    cards.forEach((c, i) => c.classList.toggle('is-active', i === testIdx));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === testIdx));
+    const card = cards[testIdx];
+    if (card) {
+      const left = card.offsetLeft - track.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+  }
+  function startAuto() { if (prefersReduce || autoTimer) return; autoTimer = setInterval(() => setActive(testIdx + 1), AUTO_MS); }
+  function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function pauseAndResume(ms = 8000) { stopAuto(); setTimeout(startAuto, ms); }
+
+  if (cards.length) {
+    cards.forEach((c, i) => c.classList.toggle('is-active', i === 0));
+    startAuto();
+    track.addEventListener('mouseenter', stopAuto);
+    track.addEventListener('mouseleave', startAuto);
+    track.addEventListener('touchstart', () => pauseAndResume(10000), { passive: true });
+    document.getElementById('prevT').addEventListener('click', () => { setActive(testIdx - 1); pauseAndResume(); });
+    document.getElementById('nextT').addEventListener('click', () => { setActive(testIdx + 1); pauseAndResume(); });
+    dots.forEach(d => d.addEventListener('click', () => { setActive(parseInt(d.dataset.idx, 10)); pauseAndResume(); }));
+
+    let scrollDebounce = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let bestI = 0, bestD = Infinity;
+        cards.forEach((c, i) => {
+          const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - track.offsetLeft - center);
+          if (d < bestD) { bestD = d; bestI = i; }
+        });
+        if (bestI !== testIdx) {
+          testIdx = bestI;
+          cards.forEach((c, i) => c.classList.toggle('is-active', i === testIdx));
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === testIdx));
+        }
+      }, 120);
+    }, { passive: true });
+  }
+
+  // Pet picker keyboard nav
+  const petPicker = document.getElementById('petPicker');
+  if (petPicker) {
+    const radios = Array.from(petPicker.querySelectorAll('input[type=radio]'));
+    petPicker.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const cur = radios.findIndex(r => r.checked);
+      const next = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (cur - 1 + radios.length) % radios.length : (cur + 1) % radios.length;
+      radios[next].checked = true; radios[next].focus();
+    });
+  }
+
+  // Booking form (demo: nothing is sent)
+  const form = document.getElementById('contactForm');
+  const okBox = document.getElementById('formSuccess');
+  const errBox = document.getElementById('formError');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    ['name','phone','email'].forEach(n => {
+      const inp = form.querySelector(`[name="${n}"]`);
+      const valid = inp.value.trim() && (n !== 'email' || /^\S+@\S+\.\S+$/.test(inp.value.trim()));
+      inp.classList.toggle('is-invalid', !valid);
+      if (!valid) ok = false;
+    });
+    errBox.classList.toggle('hidden', ok);
+    if (!ok) { okBox.classList.add('hidden'); return; }
+    okBox.classList.remove('hidden');
+    form.reset();
+    setTimeout(() => okBox.classList.add('hidden'), 6000);
+  });
+  form.querySelectorAll('.input').forEach(i => i.addEventListener('input', () => i.classList.remove('is-invalid')));
+
+  // Newsletter (demo)
+  document.getElementById('newsletterForm').addEventListener('submit', e => {
+    e.preventDefault();
+    e.currentTarget.reset();
+    document.getElementById('newsletterMsg').textContent = 'Thanks — this is a demo, so nothing was sent.';
+  });
+});
+</script>
+
+<!-- Clicboost demo ribbon (keep) -->
+<a class="cb-demo-ribbon" href="../../index.html#offer" aria-label="This is a demo website by Clicboost for a fictional business. Get a site like this.">
+  <span>Demo site · fictional business</span><b>Want one like this? →</b>
+</a>
+<style>
+.cb-demo-ribbon{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(14,14,12,.86);color:#f6f3ec;font:500 12.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.cb-demo-ribbon span{opacity:.72}
+.cb-demo-ribbon b{font-weight:600;color:#e9c46a}
+.cb-demo-ribbon:hover b{text-decoration:underline}
+@media (max-width:520px){.cb-demo-ribbon{font-size:11.5px;padding:8px 13px;gap:8px;bottom:10px}}
+@media print{.cb-demo-ribbon{display:none}}
+</style>
+</body>
+</html>

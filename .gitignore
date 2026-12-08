@@ -10,3 +10,6 @@ node_modules/
 # Sous-sites déployés séparément (la carte du portfolio pointe vers leur URL live)
 sites/
 
+
+# local preview config
+.claude/

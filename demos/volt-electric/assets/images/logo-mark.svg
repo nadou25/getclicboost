@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Artisan Volt Electric">
+  <circle cx="24" cy="24" r="24" fill="#0B1E3F"/>
+  <circle cx="24" cy="24" r="20.5" fill="none" stroke="#FBBF24" stroke-width="2"/>
+  <path d="M27 9 13 26h8l-2 13L35 21h-8l1-12z" fill="#F59E0B"/>
+</svg>

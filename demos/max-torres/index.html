@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Max Torres — Personal Trainer in Los Angeles | West Hollywood Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Personal training in Los Angeles. Private West Hollywood studio, in-home and online coaching. Strength, fat loss, performance and mobility, with measurable results in 12 weeks. Book a free intro session.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<script>document.documentElement.classList.add('js')</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/old/photo-1583454110551.webp" type="image/webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300..800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ───────── tokens ───────── */
+:root{
+  --bg:#0A0A0A;
+  --bg-2:#111111;
+  --card:#161616;
+  --fg:#FFFFFF;
+  --fg-soft:rgba(255,255,255,.72);
+  --fg-muted:rgba(255,255,255,.5);
+  --hairline:rgba(255,255,255,.10);
+  --hairline-2:rgba(255,255,255,.18);
+  --accent:#F97316;
+  --accent-2:#FB923C;
+  --accent-deep:#EA580C;
+  --accent-ink:#0A0A0A;
+  --accent-grad:linear-gradient(135deg, #F97316 0%, #F97316 100%);
+  --accent-grad-soft:linear-gradient(135deg, rgba(255,107,53,.18) 0%, rgba(251,191,36,.10) 100%);
+  --grain-opacity:.05;
+
+  /* font stacks */
+  --display:'Anton', 'Bebas Neue', Impact, sans-serif;
+  --body:'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* fluid scale */
+  --fs-xs:    clamp(.6875rem, .66rem + .12vw, .75rem);
+  --fs-sm:    clamp(.8125rem, .79rem + .15vw, .875rem);
+  --fs-base:  1rem;
+  --fs-md:    clamp(1.0625rem, 1.02rem + .22vw, 1.1875rem);
+  --fs-lg:    clamp(1.25rem,  1.18rem + .35vw, 1.5rem);
+  --fs-xl:    clamp(1.625rem, 1.5rem  + .55vw, 2rem);
+  --fs-2xl:   clamp(2.25rem,  2rem    + 1.1vw, 3rem);
+  --fs-3xl:   clamp(3rem,     2.5rem  + 2vw,   4.5rem);
+  --fs-display:clamp(4.5rem,  3rem    + 7vw,   17.5rem);
+
+  /* tracking — sport editorial */
+  --tracking-display: -.012em;
+  --tracking-h1:      -.018em;
+  --tracking-h2:      -.012em;
+  --tracking-h3:      -.008em;
+  --tracking-body:    -.008em;
+  --tracking-eyebrow:  .22em;
+  --tracking-allcaps:  .14em;
+
+  /* leading */
+  --leading-display: .84;
+  --leading-tight:   1.02;
+  --leading-snug:    1.18;
+  --leading-body:    1.6;
+
+  --max:1440px;
+  --pad-x:clamp(20px, 4vw, 64px);
+  --section-pad-y:clamp(72px, 9vw, 128px);
+}
+[data-theme="light"]{
+  --bg:#FAFAF7;
+  --bg-2:#F2F1EC;
+  --card:#FFFFFF;
+  --fg:#111111;
+  --fg-soft:rgba(17,17,17,.72);
+  --fg-muted:rgba(17,17,17,.55);
+  --hairline:rgba(17,17,17,.10);
+  --hairline-2:rgba(17,17,17,.20);
+  --grain-opacity:.035;
+}
+[data-accent="yellow"]{
+  --accent:#D4FF00;
+  --accent-2:#A7F432;
+  --accent-deep:#9BCE00;
+  --accent-ink:#0A0A0A;
+  --accent-grad:linear-gradient(135deg, #D4FF00 0%, #A7F432 100%);
+  --accent-grad-soft:linear-gradient(135deg, rgba(212,255,0,.18) 0%, rgba(167,244,50,.10) 100%);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-optical-sizing:auto;
+  font-synthesis:none;
+}
+
+
+.scroll-prog{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:9000;
+  background:transparent;pointer-events:none;
+}
+.scroll-prog .bar{
+  height:100%;background:var(--accent-grad);width:0%;
+  box-shadow:0 0 14px color-mix(in oklab, var(--accent) 65%, transparent);
+}
+
+
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:var(--leading-body);
+  font-weight:400;
+  letter-spacing:var(--tracking-body);
+  overflow-x:hidden;
+  font-feature-settings:
+    "kern" 1,    /* kerning */
+    "liga" 1,    /* standard ligatures */
+    "calt" 1,    /* contextual alternates */
+    "ss01" 1,    /* open digits if avail */
+    "ss03" 1,    /* curved r */
+    "cv11" 1;    /* single-storey a */
+}
+p{text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
+
+/* subtle film grain across the whole page */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity:var(--grain-opacity);
+  mix-blend-mode:overlay;
+}
+
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+/* ───────── typography ───────── */
+.display{
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:var(--tracking-display);
+  line-height:var(--leading-display);
+  text-transform:uppercase;
+  text-wrap:balance;
+}
+/* editorial serif italic accent — magazine style */
+.serif-em{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:-.012em;
+  text-transform:none;
+  background:var(--accent-grad);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  font-feature-settings:"liga" 1,"dlig" 1,"calt" 1;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:var(--fs-xs);
+  font-weight:500;
+  letter-spacing:var(--tracking-eyebrow);
+  text-transform:uppercase;
+  color:var(--fg-muted);
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.eyebrow .dot{
+  display:inline-block;width:6px;height:6px;border-radius:99px;
+  background:var(--accent);vertical-align:middle;margin-right:10px;
+  transform:translateY(-1px);
+}
+
+h2.section-title{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(56px, 9vw, 140px);
+  line-height:.88;
+  letter-spacing:var(--tracking-h1);
+  text-transform:uppercase;
+  margin:0;
+  text-wrap:balance;
+}
+h2.section-title .em{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  letter-spacing:-.012em;text-transform:none;
+}
+h2.section-title .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+h2.section-title .slash{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:400;margin:0 .1em}
+
+.lede{
+  font-size:var(--fs-md);
+  line-height:1.55;
+  color:var(--fg-soft);
+  max-width:62ch;
+  text-wrap:pretty;
+  letter-spacing:-.003em;
+}
+
+/* ───────── layout helpers ───────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad-x)}
+section{position:relative}
+section.section{padding:var(--section-pad-y) 0}
+.section-hd{display:flex;flex-direction:column;gap:16px;margin-bottom:64px}
+.section-hd .row{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+
+/* ───────── nav ───────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .35s ease, backdrop-filter .35s ease, border-color .35s ease, padding .35s ease;
+  border-bottom:1px solid transparent;
+}
+.nav .inner{
+  max-width:var(--max);margin:0 auto;padding:22px var(--pad-x);
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  transition:padding .35s ease;
+}
+.nav.scrolled{
+  background:color-mix(in oklab, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom-color:var(--hairline);
+}
+.nav.scrolled .inner{padding-top:14px;padding-bottom:14px}
+
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:var(--mono);font-weight:600;letter-spacing:.04em;font-size:14px}
+.brand .mark{
+  width:30px;height:30px;border-radius:6px;
+  background:var(--accent-grad);color:var(--accent-ink);
+  display:grid;place-items:center;
+  font-family:var(--display);font-size:18px;line-height:1;
+  box-shadow:0 4px 14px -4px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.brand .sub{color:var(--fg-muted);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  text-decoration:none;color:var(--fg-soft);
+  font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  transition:color .2s;
+  position:relative;
+}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--accent);
+  transition:right .25s ease;
+}
+.nav-links a:hover::after{right:0}
+@media (max-width:880px){ .nav-links{display:none} }
+
+/* ───────── buttons ───────── */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:18px 26px;border-radius:999px;
+  font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform .15s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn .arrow{display:inline-block;transition:transform .2s ease}
+.btn:hover .arrow{transform:translateX(4px)}
+
+.btn-primary{background:var(--accent-grad);background-size:200% 200%;color:var(--accent-ink);box-shadow:0 0 0 0 color-mix(in oklab, var(--accent) 35%, transparent);transition:transform .15s ease, background-position .6s ease, box-shadow .25s ease}
+.btn-primary:hover{background-position:100% 100%;box-shadow:0 10px 32px -6px color-mix(in oklab, var(--accent) 55%, transparent), 0 0 28px 2px color-mix(in oklab, var(--accent-2) 30%, transparent)}
+
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--hairline-2)}
+.btn-ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.btn-sm{padding:12px 18px;font-size:11px}
+
+/* ───────── HERO ───────── */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:112px var(--pad-x) 56px;
+  overflow:hidden;
+  color:#fff;
+  background:#070809;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:#070809;
+  will-change:transform;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:50% 40%;
+  transform:scale(1.04);
+  animation:slow-zoom 40s ease-out infinite alternate;
+}
+@keyframes slow-zoom{ from{transform:scale(1.04)} to{transform:scale(1.08)} }
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    /* edge vignette - cinematic */
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 40%, rgba(7,8,9,.55) 100%),
+    /* bottom-to-top fade for text legibility */
+    linear-gradient(180deg, rgba(7,8,9,.65) 0%, rgba(7,8,9,.05) 30%, rgba(7,8,9,.2) 55%, rgba(7,8,9,.96) 78%),
+    /* subtle left-to-right contrast wedge */
+    linear-gradient(95deg, rgba(7,8,9,.7) 0%, rgba(7,8,9,.25) 55%, rgba(7,8,9,0) 80%);
+}
+/* metallic accent line at bottom of hero */
+.hero::after{
+  content:"";position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:0;
+  height:1px;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--accent) 50%, transparent) 20%, var(--accent-2) 50%, color-mix(in oklab, var(--accent) 50%, transparent) 80%, transparent 100%);
+  opacity:.55;
+}
+
+
+.hero-inner{position:relative;z-index:3;max-width:var(--max);width:100%;margin:0 auto}
+
+.hero-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);gap:24px;flex-wrap:wrap;
+  margin-bottom:clamp(20px,4vh,44px);
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.hero-top .grid-meta{display:flex;flex-direction:column;gap:4px}
+.hero-top .grid-meta b{color:#fff;font-weight:600;letter-spacing:.18em;font-size:11.5px}
+.hero-top .live{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
+.hero-top .live::before{
+  content:"";width:7px;height:7px;border-radius:99px;background:var(--accent);
+}
+
+/* ── kinetic headline ── */
+.kinetic{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(72px, min(15.5vw, 18vh), 280px);
+  line-height:.84;letter-spacing:-.018em;text-transform:uppercase;
+  margin:0;color:#fff;
+  text-wrap:balance;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"ss01" 1;
+}
+.kinetic .line{display:block;overflow:hidden;position:relative;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+.kinetic .line>span{display:inline-block;animation:rise-in 1.1s cubic-bezier(.2,.7,.1,1) both;will-change:transform}
+.kinetic .l2>span{animation-delay:.1s}
+.kinetic .l3>span{animation-delay:.2s}
+.kinetic .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 24px color-mix(in oklab, var(--accent) 30%, transparent))}
+/* editorial serif italic — sport magazine accent */
+.kinetic .em-serif{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  text-transform:none;letter-spacing:-.02em;
+  background:var(--accent-grad);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 4px 28px color-mix(in oklab, var(--accent) 35%, transparent));
+  font-feature-settings:"liga" 1,"dlig" 1,"calt" 1,"swsh" 1;
+  /* visual size compensation - serif looks smaller than display */
+  font-size:1.05em;line-height:.84;
+  padding:0 .03em;
+}
+
+
+/* slash mark drawing */
+.kinetic .slash{
+  display:inline-block;color:var(--accent);
+  animation:slashIn 1s ease .4s both;
+}
+@keyframes slashIn{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+
+@keyframes rise-in{from{transform:translateY(105%) skewY(5deg);opacity:0}to{transform:translateY(0) skewY(0);opacity:1}}
+
+
+.hero-meta{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap:48px;align-items:end;
+  margin-top:clamp(24px,4vh,40px);
+}
+@media (max-width:780px){.hero-meta{grid-template-columns:1fr;gap:28px;margin-top:32px}}
+.hero-sub{
+  font-size:var(--fs-md);
+  line-height:1.55;
+  color:rgba(255,255,255,.86);
+  max-width:56ch;
+  position:relative;padding-left:20px;
+  text-wrap:pretty;letter-spacing:-.005em;
+  font-weight:400;
+}
+.hero-sub::before{
+  content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:2px;
+  background:var(--accent-grad);border-radius:2px;
+  box-shadow:0 0 12px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+.hero-sub strong{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:700}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:780px){.hero-cta{justify-content:flex-start}}
+
+/* counter strip */
+.counter-strip{
+  position:relative;z-index:3;
+  display:grid;grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid rgba(255,255,255,.15);
+  margin-top:min(14vh,120px);padding-top:24px;
+}
+@media (max-width:720px){.counter-strip{grid-template-columns:repeat(2, 1fr);gap:24px 16px}}
+.counter-strip .c{display:flex;flex-direction:column;gap:6px;padding-right:24px}
+.counter-strip .c .v{
+  font-family:var(--display);font-size:clamp(40px, 5vw, 72px);line-height:.85;color:#fff;
+  text-transform:uppercase;letter-spacing:-.015em;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.counter-strip .c .v em{font-style:normal;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;margin-right:6px}
+.counter-strip .c .l{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+/* hero bottom bar */
+.hero-bottom{
+  position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:24px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+  z-index:3;pointer-events:none;
+}
+.scroll-ind{display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.7)}
+.scroll-ind .bar{
+  width:1px;height:54px;background:linear-gradient(180deg, transparent, rgba(255,255,255,.5) 25%, var(--accent));
+  position:relative;overflow:hidden;
+}
+.scroll-ind .bar::after{
+  content:"";position:absolute;top:-30%;left:0;right:0;height:30%;background:rgba(255,255,255,.95);
+  animation:scrollshine 2s ease-in-out infinite;
+}
+@keyframes scrollshine{0%{top:-30%}100%{top:100%}}
+
+.hero-tags{display:flex;gap:18px;flex-wrap:wrap;font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+.hero-tags span{position:relative;padding-right:18px}
+.hero-tags span:not(:last-child)::after{
+  content:"";position:absolute;right:0;top:50%;width:3px;height:3px;border-radius:99px;background:rgba(255,255,255,.45);
+  transform:translateY(-50%);
+}
+
+/* ───────── ABOUT ───────── */
+.about{background:var(--bg)}
+.about-grid{
+  display:grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
+  gap:clamp(40px, 6vw, 96px);
+  align-items:center;
+}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-photo{
+  position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;
+  background:radial-gradient(120% 90% at 30% 20%,rgba(249,115,22,.18),transparent 60%),#1a1a1a;
+}
+.about-photo img{
+  width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05);
+  transition:transform 1.2s ease;
+}
+.about-photo:hover img{transform:scale(1.04)}
+.about-photo .badge{
+  position:absolute;left:20px;top:20px;
+  background:var(--accent-grad);color:var(--accent-ink);
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  padding:8px 14px;border-radius:99px;
+  box-shadow:0 6px 20px -4px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.about-photo .sig{
+  position:absolute;right:20px;bottom:20px;color:#fff;
+  font-family:var(--display);font-size:38px;line-height:.9;text-transform:uppercase;
+  text-shadow:0 4px 24px rgba(0,0,0,.6);
+}
+.about-photo .sig small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.7);margin-top:6px}
+
+.about-copy h2{margin-top:0}
+.about-copy .signature{
+  margin-top:36px;font-family:var(--display);font-size:32px;line-height:1;text-transform:uppercase;letter-spacing:-.012em;
+  display:inline-flex;align-items:baseline;gap:.4em;
+}
+.about-copy .signature span{
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:1.1em;text-transform:none;letter-spacing:-.01em;
+}
+
+.stats{
+  margin-top:56px;
+  display:grid;grid-template-columns:repeat(3, 1fr);
+  border-top:1px solid var(--hairline);
+}
+.stats .stat{
+  padding:28px 0;display:flex;flex-direction:column;gap:6px;
+  border-right:1px solid var(--hairline);padding-right:24px;
+}
+.stats .stat:last-child{border-right:0}
+.stats .num{
+  font-family:var(--display);font-size:clamp(40px, 5vw, 64px);line-height:.9;
+  text-transform:uppercase;letter-spacing:-.015em;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.stats .num em{font-style:normal;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.stats .lab{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted)}
+
+.about-meta{display:flex;gap:14px;margin-top:32px;align-items:center;flex-wrap:wrap}
+.about-meta .ig{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--fg-soft);text-decoration:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 14px;border:1px solid var(--hairline-2);border-radius:99px;
+  transition:border-color .2s, color .2s;
+}
+.about-meta .ig:hover{color:var(--fg);border-color:var(--fg)}
+
+
+/* ───────── PROGRAMS ───────── */
+.programs{background:var(--bg-2)}
+.programs-grid{
+  display:grid;grid-template-columns:repeat(4, 1fr);gap:14px;
+}
+@media (max-width:1100px){.programs-grid{grid-template-columns:repeat(2, 1fr)}}
+@media (max-width:600px){.programs-grid{grid-template-columns:1fr}}
+
+.program{
+  position:relative;aspect-ratio:3/4.4;overflow:hidden;
+  background:#0a0a0a;color:#fff;
+  border-radius:4px;cursor:pointer;
+  isolation:isolate;
+}
+.program img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.3) contrast(1.1) brightness(.7);
+  transition:transform 1.2s cubic-bezier(.2,.7,.1,1), filter .6s ease;
+  z-index:0;
+}
+.program::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.1) 40%, rgba(0,0,0,.85) 100%);
+  transition:opacity .4s ease;
+}
+.program:hover img{transform:scale(1.08)}
+.program:hover::before{background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.92) 100%)}
+
+.program .num{
+  position:absolute;top:20px;left:22px;z-index:2;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.7);
+}
+.program .arr{
+  position:absolute;top:20px;right:22px;z-index:2;
+  width:34px;height:34px;border-radius:99px;border:1px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;color:#fff;
+  transition:background .25s, color .25s, border-color .25s;
+}
+.program:hover .arr{background:var(--accent-grad);border-color:transparent;color:var(--accent-ink);box-shadow:0 6px 18px -4px color-mix(in oklab, var(--accent) 55%, transparent)}
+
+.program .body{
+  position:absolute;left:22px;right:22px;bottom:22px;z-index:2;
+  display:flex;flex-direction:column;gap:10px;
+}
+.program h3{
+  font-family:var(--display);font-weight:400;font-size:clamp(34px, 2.75vw, 42px);
+  line-height:.9;letter-spacing:.005em;text-transform:uppercase;margin:0;
+  transition:transform .35s cubic-bezier(.2,.7,.1,1);
+}
+.program:hover h3{transform:translateY(-4px)}
+.program .tagline{
+  font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.8);
+  max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .4s ease, opacity .4s ease, margin .4s ease;
+}
+.program:hover .tagline{max-height:80px;opacity:1;margin-bottom:4px}
+@media (hover:none),(max-width:900px){.program .tagline{max-height:80px;opacity:1;margin-bottom:4px}}
+.program .meta{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+  border-top:1px solid rgba(255,255,255,.18);padding-top:12px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.program .meta .price{color:#fff;font-weight:600}
+.program .meta .price em{font-style:normal;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;margin-right:4px}
+
+/* ───────── METHOD ───────── */
+.method{background:var(--bg)}
+.steps{
+  display:grid;grid-template-columns:repeat(4, 1fr);gap:0;
+  border-top:1px solid var(--hairline);
+}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2, 1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.step{border-right:0 !important}}
+.step{
+  padding:36px 28px 36px 0;border-right:1px solid var(--hairline);
+  position:relative;display:flex;flex-direction:column;gap:18px;min-height:280px;
+}
+.step:last-child{border-right:0}
+@media (max-width:900px){.step:nth-child(2n){border-right:0}}
+
+.step .idx{
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--fg-muted);display:flex;align-items:center;gap:10px;
+}
+.step .idx .n{
+  font-family:var(--display);font-size:60px;line-height:.85;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+}
+.step h3{
+  font-family:var(--display);font-weight:400;font-size:36px;line-height:.9;
+  letter-spacing:.005em;text-transform:uppercase;margin:0;
+}
+.step p{color:var(--fg-soft);font-size:15px;line-height:1.6;margin:0}
+.step .tick{
+  margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted);
+  display:flex;align-items:center;gap:8px;
+}
+.step .tick::before{
+  content:"";width:18px;height:1px;background:var(--accent);
+}
+
+/* ───────── TESTIMONIALS ───────── */
+.testimonials{background:var(--bg-2)}
+.tcards{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px}
+@media (max-width:1000px){.tcards{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.tcards{grid-template-columns:1fr}}
+
+.tcard{
+  background:var(--card);
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  padding:0;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.tcard .img{aspect-ratio:4/3;overflow:hidden;position:relative;background:#0a0a0a}
+.tcard .img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.05)}
+.tcard .img .ba{
+  position:absolute;left:14px;bottom:14px;
+  display:flex;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+}
+.tcard .img .ba span{background:rgba(0,0,0,.7);color:#fff;padding:6px 10px;border-radius:99px;backdrop-filter:blur(8px)}
+.tcard .img .ba .gain{background:var(--accent-grad);color:var(--accent-ink);box-shadow:0 4px 14px -4px color-mix(in oklab, var(--accent) 50%, transparent)}
+
+.tcard .body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.tcard .stars{display:flex;gap:3px;color:var(--accent);font-size:14px;letter-spacing:2px}
+.tcard q{
+  font-family:var(--serif);
+  font-style:italic;font-weight:400;
+  font-size:1.3125rem;line-height:1.32;
+  color:var(--fg);letter-spacing:-.008em;
+  quotes:"\201C" "\201D" "\2018" "\2019";
+  display:block;text-wrap:pretty;
+  font-feature-settings:"liga" 1,"dlig" 1,"calt" 1;
+}
+.tcard q::before{content:open-quote;color:var(--accent);margin-right:2px}
+.tcard q::after{content:close-quote;color:var(--accent);margin-left:2px}
+.tcard .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--hairline);padding-top:14px}
+.tcard .who{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--fg);font-weight:600}
+.tcard .who small{display:block;color:var(--fg-muted);font-weight:500;letter-spacing:.1em;margin-top:2px}
+.tcard .result{
+  font-family:var(--display);font-size:36px;line-height:.9;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  text-transform:uppercase;text-align:right;letter-spacing:-.012em;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.tcard .result small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--fg-muted)}
+
+.reviews-bar{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  margin-top:48px;padding:18px 24px;border:1px solid var(--hairline);border-radius:99px;
+  background:var(--card);
+  width:fit-content;
+}
+.reviews-bar .g{
+  font-family:var(--mono);font-weight:700;letter-spacing:.04em;font-size:13px;
+}
+.reviews-bar .g .x{color:#4285F4}.reviews-bar .g .y{color:#FBBC05}.reviews-bar .g .z{color:#34A853}.reviews-bar .g .w{color:#EA4335}
+.reviews-bar .score{font-family:var(--display);font-size:28px;line-height:1;letter-spacing:-.01em;font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+.reviews-bar .stars{color:var(--accent);letter-spacing:2px}
+.reviews-bar .count{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted)}
+
+/* ───────── PRICING ───────── */
+.pricing{background:var(--bg)}
+.tiers{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;align-items:stretch}
+@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+.tier{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  padding:32px 28px 32px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.tier.featured{
+  background:var(--fg);color:var(--bg);
+  border-color:var(--fg);
+  transform:translateY(-16px);
+  box-shadow:0 30px 60px -20px color-mix(in oklab, var(--accent) 35%, transparent), 0 0 0 1px color-mix(in oklab, var(--accent-2) 25%, transparent);
+}
+.tier.featured *{color:inherit}
+.tier.featured .price-num{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tier.featured .feat li::before{background:var(--accent)}
+.tier.featured .tname,.tier.featured .tdesc,.tier.featured .feat li,.tier.featured .price-num small{color:rgba(10,10,10,.72)}
+.tier.featured h3{color:#0a0a0a}
+@media (max-width:900px){.tier.featured{transform:none}}
+
+.tier .badge{
+  position:absolute;top:-13px;left:24px;
+  background:var(--accent-grad);color:var(--accent-ink);
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:7px 12px;border-radius:99px;
+  box-shadow:0 8px 22px -6px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.tier .tname{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted)}
+.tier h3{font-family:var(--display);font-weight:400;font-size:44px;line-height:.9;letter-spacing:.005em;text-transform:uppercase;margin:0}
+.tier .price-num{
+  font-family:var(--display);font-size:84px;line-height:.85;color:var(--fg);
+  letter-spacing:-.015em;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.tier .price-num .cur{font-size:36px;vertical-align:top;margin-right:4px}
+.tier .price-num small{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--fg-muted);text-transform:uppercase;display:block;margin-top:8px;font-weight:500}
+.tier p.tdesc{margin:0;color:var(--fg-soft);font-size:14px;line-height:1.5}
+.tier .feat{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tier .feat li{
+  font-size:14px;color:var(--fg-soft);position:relative;padding-left:22px;line-height:1.45;
+}
+.tier .feat li::before{
+  content:"";position:absolute;left:0;top:.55em;
+  width:10px;height:1px;background:var(--accent);
+}
+.tier .feat li.off{opacity:.4;text-decoration:line-through}
+.tier .btn{margin-top:8px;width:100%;justify-content:center}
+.tier.featured .btn-ghost{color:var(--bg);border-color:var(--bg)}
+.tier.featured .btn-ghost:hover{background:var(--bg);color:var(--fg)}
+
+/* ───────── FAQ ───────── */
+.faq{background:var(--bg-2)}
+.faq-list{display:flex;flex-direction:column;border-top:1px solid var(--hairline)}
+.faq-item{border-bottom:1px solid var(--hairline)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:28px 0;background:transparent;border:0;cursor:pointer;
+  text-align:left;color:var(--fg);
+  font-family:var(--display);font-size:clamp(22px, 2.2vw, 32px);line-height:1;letter-spacing:.005em;text-transform:uppercase;
+}
+.faq-q .plus{
+  width:36px;height:36px;border-radius:99px;border:1px solid var(--hairline-2);
+  display:grid;place-items:center;color:var(--fg);
+  flex-shrink:0;position:relative;transition:background .25s, border-color .25s, transform .35s ease;
+}
+.faq-q .plus::before,.faq-q .plus::after{
+  content:"";position:absolute;background:currentColor;
+}
+.faq-q .plus::before{width:12px;height:1.5px}
+.faq-q .plus::after{width:1.5px;height:12px;transition:transform .3s ease}
+.faq-item.open .faq-q .plus{background:var(--accent-grad);border-color:transparent;color:var(--accent-ink);transform:rotate(45deg);box-shadow:0 4px 14px -4px color-mix(in oklab, var(--accent) 55%, transparent)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease;
+}
+.faq-item.open .faq-a{max-height:240px}
+.faq-a .inner{padding:0 0 28px;color:var(--fg-soft);max-width:72ch;font-size:15px;line-height:1.6}
+
+/* ───────── CONTACT ───────── */
+.contact{
+  position:relative;
+  padding:var(--section-pad-y) 0;
+  background:var(--bg);
+  overflow:hidden;
+}
+.contact-bg{
+  position:absolute;inset:0;z-index:0;opacity:.35;
+}
+.contact-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) contrast(1.1) brightness(.4)}
+.contact-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, var(--bg) 0%, transparent 30%, transparent 70%, var(--bg) 100%);
+}
+.contact .wrap{position:relative;z-index:1}
+
+.contact h2.section-title{margin-bottom:24px}
+.contact .lede{margin-bottom:56px}
+
+.form{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  max-width:920px;
+}
+.form .full{grid-column:1 / -1}
+@media (max-width:680px){.form{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);
+}
+.field label .req{color:var(--accent);margin-left:4px}
+.field input,.field select,.field textarea{
+  background:transparent;
+  border:0;border-bottom:1px solid var(--hairline-2);
+  padding:14px 0;color:var(--fg);
+  font-family:var(--body);font-size:16px;
+  outline:none;
+  transition:border-color .25s;
+  border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--accent)}
+.field textarea{min-height:80px;resize:vertical}
+.field select{appearance:none;background-image:linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);background-position:right 6px center, right 0 center;background-size:6px 6px, 6px 6px;background-repeat:no-repeat;padding-right:24px}
+
+.form-foot{
+  grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:24px;
+  flex-wrap:wrap;margin-top:18px;
+}
+.form-foot .legal{font-size:12px;color:var(--fg-muted);max-width:46ch}
+.form-foot .legal a{color:var(--fg-soft)}
+
+.contact-aside{margin-top:80px;display:grid;grid-template-columns:repeat(4, 1fr);gap:24px;border-top:1px solid var(--hairline);padding-top:36px}
+@media (max-width:780px){.contact-aside{grid-template-columns:1fr 1fr}}
+.cinfo .lab{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:8px}
+.cinfo .val{font-family:var(--display);font-size:22px;line-height:1;text-transform:uppercase;color:var(--fg)}
+.cinfo .val a{color:inherit;text-decoration:none}
+.cinfo .val a:hover{color:var(--accent)}
+
+/* success toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%, 30px);
+  background:var(--accent-grad);color:var(--accent-ink);
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  padding:14px 22px;border-radius:99px;
+  opacity:0;transition:opacity .3s, transform .3s;
+  z-index:200;pointer-events:none;
+  box-shadow:0 12px 36px rgba(0,0,0,.4), 0 0 32px -8px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.toast.on{opacity:1;transform:translate(-50%, 0)}
+
+/* ───────── FOOTER ───────── */
+.footer{background:var(--bg-2);padding:64px 0 36px;border-top:1px solid var(--hairline)}
+.footer-big{
+  font-family:var(--display);font-size:clamp(80px, 16vw, 280px);line-height:1;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1px var(--fg);
+  margin:0 0 40px;letter-spacing:.005em;
+  white-space:nowrap;overflow:hidden;text-overflow:clip;
+}
+.footer-big .accent{-webkit-text-stroke:1px var(--accent);color:transparent}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;align-items:start}
+@media (max-width:780px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer h4{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer a{color:var(--fg-soft);text-decoration:none;font-size:14px}
+.footer a:hover{color:var(--fg)}
+.footer .bot{margin-top:52px;padding-top:24px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-muted)}
+
+/* ───────── reveal-on-scroll ───────── */
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.1,1), transform .9s cubic-bezier(.2,.7,.1,1)}
+.js .reveal.in{opacity:1;transform:none}
+.reveal-1{transition-delay:.05s}
+.reveal-2{transition-delay:.1s}
+.reveal-3{transition-delay:.15s}
+.reveal-4{transition-delay:.2s}
+
+
+/* ───────── polish additions ───────── */
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.btn-sm{min-height:44px;display:inline-flex;align-items:center}
+.hero-top .grid-meta.right{text-align:right}
+.reply-note{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted)}
+.reviews-bar .g{font-family:var(--body);font-weight:700;letter-spacing:-.01em;font-size:16px;color:var(--fg)}
+.footer-addr{color:var(--fg-soft);font-size:14px;line-height:1.6;margin:0}
+.footer ul li{color:var(--fg-soft);font-size:14px}
+.footer ul li a{display:inline-block;padding:4px 0}
+.form-status{grid-column:1 / -1;margin:0;min-height:1.5em;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent-2)}
+.form-status.error{color:#ff8a6b}
+.field input::placeholder,.field textarea::placeholder{color:var(--fg-muted)}
+.field select option{background:#161616;color:#fff}
+.tier .feat li.off{text-decoration-thickness:1px}
+.hero-sub,.lede{font-size:clamp(1.0625rem,1.02rem + .22vw,1.1875rem)}
+
+/* mobile menu */
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--hairline-2);border-radius:99px;background:transparent;cursor:pointer;position:relative;flex-shrink:0}
+.nav-toggle span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--fg);transition:transform .25s ease,top .25s ease}
+.nav-toggle span:first-child{top:18px}
+.nav-toggle span:last-child{top:25px}
+.nav.menu-open .nav-toggle span:first-child{top:21px;transform:rotate(45deg)}
+.nav.menu-open .nav-toggle span:last-child{top:21px;transform:rotate(-45deg)}
+.nav-links-cta{display:none}
+@media (max-width:880px){
+  .nav-toggle{display:block}
+  .nav .inner{gap:16px}
+  .nav-cta{margin-left:auto}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(10,10,10,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--hairline);padding:8px var(--pad-x) 20px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:16px 0;font-size:13px;border-bottom:1px solid var(--hairline);min-height:48px;display:flex;align-items:center}
+  .nav-links a::after{display:none}
+  .nav-links .nav-links-cta{display:flex;color:var(--accent-2);border-bottom:0}
+}
+@media (max-width:560px){
+  .nav-cta{display:none}
+  .nav-toggle{margin-left:auto}
+  .nav .inner{padding-top:16px;padding-bottom:16px}
+  .brand .sub{letter-spacing:.12em}
+  .kinetic{font-size:clamp(48px,16vw,280px)}
+  .kinetic .line{white-space:nowrap}
+  .hero{padding-top:120px}
+  .hero-top{margin-bottom:36px}
+  .hero-top .grid-meta.right{text-align:left}
+  .hero-cta .btn{width:100%;justify-content:center;white-space:normal;text-align:center}
+  .footer-big{font-size:16vw}
+  .counter-strip{margin-top:44px}
+  .hero-top .grid-meta b{font-size:10.5px;letter-spacing:.14em}
+  .stats .num{font-size:34px}
+  .tier .price-num{font-size:72px}
+  .contact-aside{grid-template-columns:1fr}
+  .footer-grid{gap:32px 24px}
+  .cinfo .val{font-size:20px;line-height:1.1;overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.01ms !important}
+}
+</style>
+<link rel="stylesheet" href="css/upgrade.css">
+<link rel="stylesheet" href="css/bar.css">
+</head>
+<body data-theme="dark" data-accent="red">
+
+<div class="scroll-prog"><div class="bar" id="scrollBar"></div></div>
+<!-- ───────── NAV ───────── -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="inner">
+    <a class="brand" href="#top">
+      <span class="mark">M</span>
+      <span>MAX TORRES<br><span class="sub">Personal Trainer · Los Angeles</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#method">Method</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-links-cta">Book a free intro session</a>
+    </div>
+    <a href="#contact" class="btn btn-primary btn-sm nav-cta">Free intro session <span class="arrow">→</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<header class="hero" id="top" data-screen-label="01 Hero">
+  <div class="hero-bg" id="heroBg">
+    <img src="img/old/photo-1583454110551.webp" alt="Athlete mid-workout in a gym" width="2400" height="1600" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="grid-meta"><b>West Hollywood · Studio + In-home + Online</b></div>
+      <div class="grid-meta right">
+        <span class="live">Now booking — limited spots</span>
+        <b>EST. 2017 · Certified Personal Trainer</b>
+      </div>
+    </div>
+
+    <h1 class="kinetic">
+      <span class="line l1"><span>Take back</span></span>
+      <span class="line l2"><span><span class="em-serif">control</span></span></span>
+      <span class="line l3"><span>of your body<span class="accent">.</span></span></span>
+    </h1>
+
+    <div class="hero-meta">
+      <p class="hero-sub">Private coaching in West Hollywood, in-home and online. <strong>Measurable results in 12 weeks</strong> — or week 13 is on me.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary magnet">Book your free intro session <span class="arrow">→</span></a>
+        <a href="#programs" class="btn btn-ghost magnet">See the programs</a>
+      </div>
+    </div>
+
+    <div class="counter-strip">
+      <div class="c"><span class="v"><span data-count="200">200</span><em>+</em></span><span class="l">Clients coached</span></div>
+      <div class="c"><span class="v"><span data-count="8">8</span> <em>yrs</em></span><span class="l">On the training floor</span></div>
+      <div class="c"><span class="v"><span data-count="12">12</span> <em>wks</em></span><span class="l">To measurable results</span></div>
+      <div class="c"><span class="v"><span data-count="49" data-divide="10">4.9</span><em>/5</em></span><span class="l">Client rating · 87 reviews</span></div>
+    </div>
+  </div>
+
+</header>
+
+<!-- The 12-Week Bar -->
+<section class="bar12" id="bar12" aria-labelledby="bar12-title" data-screen-label="01b The 12-Week Bar">
+  <div class="bar12__grid">
+    <div class="bar12__copy">
+      <h2 class="bar12__title" id="bar12-title">12 weeks. Measured.</h2>
+      <p class="bar12__lede">Not measurably stronger by week 12? Week 13 is on me.</p>
+    </div>
+    <figure class="bar12__chart" role="img" aria-label="Bar chart of a client's logged strength, weeks 1 to 12, climbing from 18 to 86 percent, followed by a full-height orange bar: week 13 is on me.">
+      <ol class="bar12__bars" aria-hidden="true">
+        <li class="bar12__item" style="--i:0"><span class="bar12__track"><span class="bar12__col" style="--h:18%"></span></span><span class="bar12__lab">01</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:1"><span class="bar12__track"><span class="bar12__col" style="--h:24%"></span></span><span class="bar12__lab">02</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:2"><span class="bar12__track"><span class="bar12__col" style="--h:22%"></span></span><span class="bar12__lab">03</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:3"><span class="bar12__track"><span class="bar12__col" style="--h:31%"></span></span><span class="bar12__lab">04</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:4"><span class="bar12__track"><span class="bar12__col" style="--h:36%"></span></span><span class="bar12__lab">05</span></li>
+        <li class="bar12__item" style="--i:5"><span class="bar12__track"><span class="bar12__col" style="--h:34%"></span></span><span class="bar12__lab">06</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:6"><span class="bar12__track"><span class="bar12__col" style="--h:45%"></span></span><span class="bar12__lab">07</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:7"><span class="bar12__track"><span class="bar12__col" style="--h:52%"></span></span><span class="bar12__lab">08</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:8"><span class="bar12__track"><span class="bar12__col" style="--h:58%"></span></span><span class="bar12__lab">09</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:9"><span class="bar12__track"><span class="bar12__col" style="--h:66%"></span></span><span class="bar12__lab">10</span></li>
+        <li class="bar12__item bar12__item--minor" style="--i:10"><span class="bar12__track"><span class="bar12__col" style="--h:74%"></span></span><span class="bar12__lab">11</span></li>
+        <li class="bar12__item" style="--i:11"><span class="bar12__track"><span class="bar12__col bar12__col--now" style="--h:86%"></span></span><span class="bar12__lab">12</span></li>
+        <li class="bar12__item" style="--i:12"><span class="bar12__track"><span class="bar12__col bar12__col--on"><span class="bar12__on">WK 13 — ON ME.</span></span></span><span class="bar12__lab">13</span></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────── ABOUT ───────── -->
+<section class="section about" id="about" data-screen-label="02 About">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <span class="badge">Your coach</span>
+        <img src="img/old/photo-1583454110551.webp" alt="Max Torres, personal trainer" width="2400" height="1600" loading="lazy" decoding="async">
+        <div class="sig">MAX TORRES<small>Certified Personal Trainer — LA</small></div>
+      </div>
+
+      <div class="about-copy">
+        <div class="eyebrow reveal"><span class="dot"></span>About — 02</div>
+        <h2 class="section-title reveal reveal-1">I don't sell<br>workouts.<br><span class="accent">I sell</span><br>results.</h2>
+        <p class="lede reveal reveal-2" style="margin-top:32px">
+          Former college sprinter. I've coached 200+ founders, executives and creatives across Los Angeles who wanted more strength, better sleep and to stop putting their health last. I keep it small: 12 active clients, never more. Every program is built to the rep.
+        </p>
+        <div class="signature reveal reveal-3">— Max T.</div>
+
+        <div class="stats reveal reveal-4">
+          <div class="stat"><span class="num">200<em>+</em></span><span class="lab">Clients coached</span></div>
+          <div class="stat"><span class="num">8 <em>yrs</em></span><span class="lab">On the training floor</span></div>
+          <div class="stat"><span class="num">CPT</span><span class="lab">Certified Personal Trainer</span></div>
+        </div>
+
+        <div class="about-meta reveal reveal-4">
+          <a class="ig" href="#" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            @maxtorres.coach — 14.2k
+          </a>
+          <span class="reply-note">Replies within 4 hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── PROGRAMS ───────── -->
+<section class="section programs" id="programs" data-screen-label="03 Programs">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Programs — 03</div>
+      <div class="row">
+        <h2 class="section-title section-title--sm reveal reveal-1">Four ways <span class="accent">to win.</span></h2>
+        <p class="lede reveal reveal-2">Every program starts with a posture, strength and VO₂ assessment. You pick the goal; we build the season together. Train in-home across LA, at my private West Hollywood studio, or online.</p>
+      </div>
+    </div>
+
+    <div class="programs-grid">
+      <article class="program reveal">
+        <img src="img/old/photo-1517438476312.webp" alt="" width="1200" height="1800" loading="lazy" decoding="async">
+        <span class="num">01 / Sport</span>
+        <span class="arr" aria-hidden="true">→</span>
+        <div class="body">
+          <h3>Performance</h3>
+          <p class="tagline">Athletic prep for serious amateurs — marathon, trail, triathlon, obstacle racing.</p>
+          <div class="meta"><span>Studio + online</span><span class="price"><em>from</em>$150</span></div>
+        </div>
+      </article>
+
+      <article class="program reveal reveal-1">
+        <img src="img/old/photo-1518611012118.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="num">02 / Body</span>
+        <span class="arr" aria-hidden="true">→</span>
+        <div class="body">
+          <h3>Transformation</h3>
+          <p class="tagline">Fat loss, body recomposition and nutrition coaching — no crash diets.</p>
+          <div class="meta"><span>12 wks · In-home</span><span class="price">$2,400</span></div>
+        </div>
+      </article>
+
+      <article class="program reveal reveal-2">
+        <img src="img/old/photo-1534438327276.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="num">03 / Power</span>
+        <span class="arr" aria-hidden="true">→</span>
+        <div class="body">
+          <h3>Strength</h3>
+          <p class="tagline">Build muscle and raw strength — barbell, kettlebell and core work, programmed with purpose.</p>
+          <div class="meta"><span>WeHo studio</span><span class="price"><em>from</em>$150</span></div>
+        </div>
+      </article>
+
+      <article class="program reveal reveal-3">
+        <img src="img/old/photo-1599447421416.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="num">04 / Repair</span>
+        <span class="arr" aria-hidden="true">→</span>
+        <div class="body">
+          <h3>Mobility</h3>
+          <p class="tagline">Joint mobility, desk-posture fixes and recovery — goodbye, Monday back pain.</p>
+          <div class="meta"><span>Online coaching</span><span class="price">$349<em style="margin:0 0 0 4px">/mo</em></span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── METHOD ───────── -->
+<section class="section method" id="method" data-screen-label="04 Method">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Method — 04</div>
+      <div class="row">
+        <h2 class="section-title section-title--sm reveal reveal-1">Four steps. <span class="accent">Zero</span> fluff.</h2>
+        <p class="lede reveal reveal-2">A method refined over eight years. Measurable, adjustable, no dogma. You'll see your numbers climb before the mirror catches up.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="idx"><span class="n">01</span><span>Assessment</span></div>
+        <h3>The baseline.</h3>
+        <p>A 90-minute session testing strength, mobility, VO₂, sleep and stress. We also map your calendar — a plan that doesn't fit your week is dead on arrival.</p>
+        <span class="tick">Day 1</span>
+      </div>
+      <div class="step reveal reveal-1">
+        <div class="idx"><span class="n">02</span><span>Programming</span></div>
+        <h3>Built for you.</h3>
+        <p>You get a 12-week cycle: workouts, loads, target RPE and meal guidelines. Not a template for 1,000 people — a plan for one.</p>
+        <span class="tick">Day 3</span>
+      </div>
+      <div class="step reveal reveal-2">
+        <div class="idx"><span class="n">03</span><span>Coaching</span></div>
+        <h3>Side by side.</h3>
+        <p>Two to four coached sessions a week, daily voice notes when you need them, and text check-ins in between. You're never alone under the bar.</p>
+        <span class="tick">Weeks 1 → 12</span>
+      </div>
+      <div class="step reveal reveal-3">
+        <div class="idx"><span class="n">04</span><span>Results</span></div>
+        <h3>Real numbers.</h3>
+        <p>We re-test your baseline and compare the data, not the feelings. Then we build the next cycle — or you take the plan solo.</p>
+        <span class="tick">Week 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── TESTIMONIALS ───────── -->
+<section class="section testimonials" id="testimonials" data-screen-label="05 Testimonials">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Client results — 05</div>
+      <div class="row">
+        <h2 class="section-title reveal reveal-1">Numbers.<br>Not <span class="accent">vibes.</span></h2>
+        <p class="lede reveal reveal-2">Every figure below was measured — body composition, VO₂, one-rep max. No filtered before-and-afters.</p>
+      </div>
+    </div>
+
+    <div class="tcards">
+      <article class="tcard reveal">
+        <div class="img">
+          <img src="img/old/photo-1583454110551.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+          <div class="ba"><span>Body fat 24%</span><span class="gain">Now 17%</span></div>
+        </div>
+        <div class="body">
+          <div class="result">+8<small>lb lean muscle</small></div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <q>I put on 8 pounds of muscle and kept my social life. Max never once asked me to weigh my broccoli.</q>
+          <div class="meta">
+            <div class="who">Jason D.<small>38 · Founder · Silver Lake</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tcard reveal reveal-1">
+        <div class="img">
+          <img src="img/old/photo-1571019613454.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <div class="ba"><span>VO₂ 38</span><span class="gain">VO₂ 49</span></div>
+        </div>
+        <div class="body">
+          <div class="result">+11<small>VO₂ max</small></div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <q>I wanted to break 1:45 in a half marathon. I finished in 1:41 with gas left in the tank.</q>
+          <div class="meta">
+            <div class="who">Priya L.<small>34 · Attorney · Santa Monica</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tcard reveal reveal-2">
+        <div class="img">
+          <img src="img/old/photo-1532384748853.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <div class="ba"><span>Total 705 lb</span><span class="gain">Total 1,025 lb</span></div>
+        </div>
+        <div class="body">
+          <div class="result">+320<small>lb total</small></div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <q>No more back pain. No more 4 p.m. coffee just to function. My back feels 35 again — I haven't said that in ten years.</q>
+          <div class="meta">
+            <div class="who">Rachel M.<small>42 · Finance exec · Studio City</small></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="reviews-bar reveal reveal-3">
+      <span class="g">4.9 ★</span>
+      <span class="count">Client rating · 87 reviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── PRICING ───────── -->
+<section class="section pricing" id="pricing" data-screen-label="06 Pricing">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Pricing — 06</div>
+      <div class="row">
+        <h2 class="section-title section-title--sm reveal reveal-1">Three ways <span class="accent">to start.</span></h2>
+        <p class="lede reveal reveal-2">Simple, flat pricing with no long-term contracts. Your intro session is free — you leave with your assessment whether or not we work together. Nutrition coaching on its own is $129 a month.</p>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <span class="tname">01 — Single</span>
+        <h3>Single Session</h3>
+        <div class="price-num"><span class="cur">$</span>150<small>/ session · 60 min</small></div>
+        <p class="tdesc">Try the method, check the fit, or tune up before race day.</p>
+        <ul class="feat">
+          <li>Quick strength + mobility screen</li>
+          <li>60-minute coached session</li>
+          <li>7-day action plan</li>
+          <li class="off">Check-ins between sessions</li>
+          <li class="off">12-week program</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Book a session <span class="arrow">→</span></a>
+      </div>
+
+      <div class="tier featured reveal reveal-1">
+        <span class="badge">★ Most popular</span>
+        <span class="tname">02 — Transformation</span>
+        <h3>12-Week Program</h3>
+        <div class="price-num"><span class="cur">$</span>2,400<small>24 sessions · $100 each</small></div>
+        <p class="tdesc">The right volume to see measurable results and lock in habits that last.</p>
+        <ul class="feat">
+          <li>Full 90-minute assessment</li>
+          <li>24 coached 60-minute sessions</li>
+          <li>Nutrition coaching included</li>
+          <li>Unlimited text check-ins</li>
+          <li>Re-test at week 12</li>
+        </ul>
+        <p class="tier-note">Week 13 on me if you don't see results</p>
+        <a href="#contact" class="btn btn-primary">Get started <span class="arrow">→</span></a>
+      </div>
+
+      <div class="tier reveal reveal-2">
+        <span class="tname">03 — Online</span>
+        <h3>Online Coaching</h3>
+        <div class="price-num"><span class="cur">$</span>349<small>/ month · cancel anytime</small></div>
+        <p class="tdesc">Max in your pocket — custom programming and direct access, from anywhere.</p>
+        <ul class="feat">
+          <li>Custom weekly programming</li>
+          <li>Weekly video check-in</li>
+          <li>Form review on your clips</li>
+          <li>Nutrition + sleep tracking</li>
+          <li>Direct line to Max</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Apply now <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section class="section faq" id="faq" data-screen-label="07 FAQ">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>FAQ — 07</div>
+      <div class="row">
+        <h2 class="section-title section-title--sm reveal reveal-1">The real <span class="accent">questions.</span></h2>
+        <p class="lede reveal reveal-2">Seven questions that come up on every intro call. If yours isn't here, call or text — I reply within 4 hours.</p>
+      </div>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true">Where do the sessions take place?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Three options: at your home in West Hollywood, Beverly Hills, Santa Monica, Silver Lake or Studio City; at my private studio on N. Crescent Heights Blvd in West Hollywood, with free parking; or online. Mobility and online coaching work great remotely — I have clients across the country on 100% remote plans.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do I need equipment at home?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Ideally a mat and a pair of adjustable dumbbells. But plenty of clients start with nothing — I recommend gear as the program goes, never an $800 shopping spree in month one.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">I'm a complete beginner. Is this for me?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Yes. Half my clients had never touched a barbell. The method is progressive and everything is measured — you start exactly where you are, not where the gym down the street thinks you should be.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How often will we train each week?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Between 2 and 5 sessions, depending on the program. The minimum for measurable results is 3 sessions a week for 12 weeks. Consistency beats intensity, every time.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can I cancel mid-program?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Yes, with 24 hours' notice and no questions asked. Unused sessions are refunded pro rata or transferred to a friend. No hidden commitments.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do you coach nutrition?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">I coach nutrition as part of training — intake, timing and food quality. For medical conditions or clinical diets, I work alongside a registered dietitian at no extra cost to you. Nutrition coaching on its own is $129 a month.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What if I don't like the first session?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Your intro session is free, and the 12-Week Program comes with a 14-day money-back guarantee. If we're not a fit, better to find out fast.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── CONTACT ───────── -->
+<section class="contact" id="contact" data-screen-label="08 Contact">
+  <div class="contact-bg">
+    <img src="img/old/contact-bg-crop-1574680096145.webp" alt="" width="1750" height="1100" loading="lazy" decoding="async">
+  </div>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="dot"></span>Let's start — 08</div>
+    <h2 class="section-title reveal reveal-1">Ready to<br><span class="accent">start?</span></h2>
+    <p class="lede reveal reveal-2">Fill out the form or call (323) 555-0174 to book your free intro session — 60 minutes, no obligation. I'll get back to you within 4 business hours.</p>
+
+    <form class="form reveal reveal-3" id="contactForm" novalidate>
+      <div class="field">
+        <label for="f-first">First name <span class="req">*</span></label>
+        <input id="f-first" type="text" name="firstname" required autocomplete="given-name" placeholder="Jordan">
+      </div>
+      <div class="field">
+        <label for="f-email">Email <span class="req">*</span></label>
+        <input id="f-email" type="email" name="email" required autocomplete="email" placeholder="jordan@example.com">
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" type="tel" name="phone" autocomplete="tel" placeholder="(323) 555-0100">
+      </div>
+      <div class="field">
+        <label for="f-goal">Main goal <span class="req">*</span></label>
+        <select id="f-goal" name="goal" required>
+          <option value="">Choose a program…</option>
+          <option>Performance — athletic prep</option>
+          <option>Transformation — fat loss</option>
+          <option>Strength — build muscle + strength</option>
+          <option>Mobility — mobility &amp; posture</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="f-msg">Tell me about you (optional)</label>
+        <textarea id="f-msg" name="msg" placeholder="Where you are now, what you're after, what your schedule looks like…"></textarea>
+      </div>
+
+      <div class="form-foot">
+        <p class="legal">By submitting, you agree to be contacted by email or phone. Your info stays private. This is a demo site — nothing is sent.</p>
+        <button type="submit" class="btn btn-primary">Send my request <span class="arrow">→</span></button>
+      </div>
+      <p class="form-status full" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="contact-aside reveal reveal-4">
+      <div class="cinfo"><div class="lab">Phone</div><div class="val"><a href="tel:+13235550174">(323) 555-0174</a></div></div>
+      <div class="cinfo"><div class="lab">Email</div><div class="val"><a href="mailto:max@maxtorres.example">max@maxtorres.example</a></div></div>
+      <div class="cinfo"><div class="lab">Studio</div><div class="val">1418 N. Crescent Heights Blvd, West Hollywood, CA 90046</div></div>
+      <div class="cinfo"><div class="lab">Quick message</div><div class="val"><a href="sms:+13235550174">Text us →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FOOTER ───────── -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-big" aria-hidden="true">Max&nbsp;Torres<span class="accent">.</span></div>
+    <div class="footer-grid">
+      <div>
+        <h4>Studio</h4>
+        <p class="footer-addr">1418 N. Crescent Heights Blvd<br>West Hollywood, CA 90046<br>Free parking on site</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul><li><a href="#about">About</a></li><li><a href="#programs">Programs</a></li><li><a href="#method">Method</a></li><li><a href="#pricing">Pricing</a></li></ul>
+      </div>
+      <div>
+        <h4>Service area</h4>
+        <ul><li>West Hollywood</li><li>Beverly Hills</li><li>Santa Monica</li><li>Silver Lake</li><li>Studio City</li></ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">Strava</a></li></ul>
+      </div>
+    </div>
+    <div class="bot">
+      <span>© 2026 Max Torres. All rights reserved.</span>
+      <span>Los Angeles, California</span>
+    </div>
+    <p class="footer-note">Demo site. People and places shown are illustrative and not affiliated with this fictional business.</p>
+  </div>
+</footer>
+
+<!-- ───────── Vanilla JS — interactions ───────── -->
+<script>
+// nav background on scroll
+const nav = document.getElementById('nav');
+const scrollBar = document.getElementById('scrollBar');
+const onScroll = () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  scrollBar.style.width = (window.scrollY / Math.max(1, max) * 100) + '%';
+};
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+// mobile menu
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+function setMenu(open){
+  navLinks.classList.toggle('open', open);
+  nav.classList.toggle('menu-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+// hide any image that fails to load (solid backgrounds remain)
+document.querySelectorAll('img').forEach(img => {
+  const hide = () => { img.style.display = 'none'; };
+  img.addEventListener('error', hide);
+  if (img.complete && img.naturalWidth === 0) hide();
+});
+
+
+// ─── Magnetic buttons ───
+const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+(finePointer ? document.querySelectorAll('.magnet') : []).forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.18}px, ${y*0.28}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+// ─── Counter animation ───
+function animateCounter(el){
+  const target = parseFloat(el.dataset.count);
+  const divide = parseFloat(el.dataset.divide || 1);
+  const dur = 1400;
+  const start = performance.now();
+  const easeOut = (t) => 1 - Math.pow(1-t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / dur);
+    const val = target * easeOut(t);
+    el.textContent = divide > 1
+      ? (val / divide).toFixed(1)
+      : Math.round(val);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const counterIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterIo.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.4});
+  document.querySelectorAll('[data-count]').forEach(el => counterIo.observe(el));
+}
+
+// reveal on scroll (content stays visible if JS or IntersectionObserver is unavailable)
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {rootMargin: '0px 0px -40px 0px', threshold:0.05});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+
+// FAQ accordion
+document.getElementById('faqList').addEventListener('click', (e) => {
+  const btn = e.target.closest('.faq-q');
+  if (!btn) return;
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+  });
+  if (!wasOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+});
+
+// smooth-scroll for hash links (offset for sticky nav)
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) { e.preventDefault(); return; }
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    const y = el.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({top:y, behavior:'smooth'});
+  });
+});
+
+// contact form — demo only, nothing is sent
+const form = document.getElementById('contactForm');
+const statusEl = document.getElementById('formStatus');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let ok = true;
+  form.querySelectorAll('[required]').forEach(f => {
+    const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value.trim()));
+    f.style.borderBottomColor = bad ? 'var(--accent)' : '';
+    if (bad) ok = false;
+  });
+  statusEl.classList.toggle('error', !ok);
+  if (!ok) {
+    statusEl.textContent = 'Please fill in your name, a valid email and your main goal.';
+    return;
+  }
+  statusEl.textContent = 'Thanks — this is a demo, so nothing was sent.';
+  form.reset();
+});
+</script>
+
+<script src="js/bar.js" defer></script>
+
+<!-- Clicboost demo ribbon (keep) -->
+<a class="cb-demo-ribbon" href="../../index.html#offer" aria-label="This is a demo website by Clicboost for a fictional business. Get a site like this.">
+  <span>Demo site · fictional business</span><b>Want one like this? →</b>
+</a>
+<style>
+.cb-demo-ribbon{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(14,14,12,.86);color:#f6f3ec;font:500 12.5px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.cb-demo-ribbon span{opacity:.72}
+.cb-demo-ribbon b{font-weight:600;color:#e9c46a}
+.cb-demo-ribbon:hover b{text-decoration:underline}
+@media (max-width:520px){.cb-demo-ribbon{font-size:11.5px;padding:8px 13px;gap:8px;bottom:10px}}
+@media print{.cb-demo-ribbon{display:none}}
+</style>
+</body>
+</html>

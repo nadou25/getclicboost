@@ -2,8 +2,9 @@
    Clicboost — Bandeau de consentement (cookies & mesure d'audience)
    Autonome : fonctionne sur toutes les pages (home + mentions).
    - Mémoire du choix : localStorage « cb-consent » (accepted | refused)
-   - Google Analytics en Consent Mode v2 : balise présente sur toutes les pages
-     mais « denied » par défaut (aucun cookie) ; passe en « granted » à l'acceptation
+   - Google Analytics en Consent Mode v2 : « denied » par défaut ; sur les pages
+     anglaises le script Google n'est téléchargé qu'après acceptation, et un refus
+     ultérieur efface les cookies _ga
    - Les préférences fonctionnelles (thème, langue) restent exemptées
    - Réouvrable via tout élément [data-cb-open-consent]
    ============================================================ */
@@ -11,6 +12,10 @@
   'use strict';
 
   var KEY = 'cb-consent';
+  var GA_ID = 'G-4MEBVWBRNJ';
+  var GA_HOST = 'googletagmanager.com/gtag/js';
+  // On a first visit the banner waits for the page's own entrance to finish.
+  var FIRST_SHOW_DELAY_MS = 1200;
 
   var T = {
     fr: {
@@ -23,19 +28,19 @@
     },
     en: {
       title: 'Your privacy',
-      body: 'This site uses analytics cookies (Google Analytics) to improve your experience, and remembers your preferences (theme, language). You can accept or decline these cookies.',
-      accept: 'Accept all',
+      body: 'Google Analytics cookies help us see which pages are useful. They load only if you accept.',
+      accept: 'Accept',
       refuse: 'Decline',
       more: 'Learn more',
       aria: 'Cookie consent banner'
     }
   };
 
+  // La langue de la page (<html lang>) décide : le site principal est en anglais,
+  // seules les anciennes pages privées (paiement) restent en français.
   function lang() {
-    var l;
-    try { l = localStorage.getItem('lang'); } catch (e) {}
-    if (!l) l = (document.documentElement.lang || 'fr');
-    return String(l).slice(0, 2) === 'en' ? 'en' : 'fr';
+    var l = document.documentElement.lang || 'en';
+    return String(l).slice(0, 2) === 'fr' ? 'fr' : 'en';
   }
 
   function read() {
@@ -45,14 +50,47 @@
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
 
+  // Télécharge le script Google Analytics s'il n'est pas déjà dans la page
+  // (les anciennes pages françaises l'ont encore dans leur <head>).
+  function loadAnalytics() {
+    try {
+      if (document.querySelector('script[src*="' + GA_HOST + '"]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.' + GA_HOST + '?id=' + GA_ID;
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+
+  // Un refus après une acceptation doit aussi retirer les cookies déjà posés.
+  function clearAnalyticsCookies() {
+    try {
+      var parts = location.hostname.split('.');
+      var domains = [''];
+      for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+      document.cookie.split(';').forEach(function (pair) {
+        var name = pair.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        domains.forEach(function (domain) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (domain ? '; domain=' + domain : '');
+        });
+      });
+    } catch (e) {}
+  }
+
   // gtag est initialisé dans le <head> (Consent Mode, « denied » par défaut).
-  // Ici on ne fait que mettre à jour l'état du consentement.
+  // Ici on met à jour l'état du consentement, puis on charge ou on nettoie.
   function updateConsent(granted) {
+    // Interrupteur officiel de GA : un refus après une acceptation arrête aussi
+    // le script déjà chargé dans la page (plus aucun envoi), pas seulement les cookies.
+    try { window['ga-disable-' + GA_ID] = !granted; } catch (e) {}
     try {
       if (window.gtag) window.gtag('consent', 'update', {
         analytics_storage: granted ? 'granted' : 'denied'
       });
     } catch (e) {}
+    if (granted) loadAnalytics();
+    else clearAnalyticsCookies();
   }
   // Les clics instrumentés (data-event) sont transmis à GA
   window.plausible = function (name) { try { if (window.gtag) window.gtag('event', name); } catch (e) {} };
@@ -75,7 +113,7 @@
     removeBanner();
   }
 
-  function buildBanner() {
+  function buildBanner(delayMs) {
     if (bannerEl) return;
     var t = T[lang()];
     lastFocus = document.activeElement;
@@ -96,7 +134,7 @@
     p.textContent = t.body + ' ';
     var a = document.createElement('a');
     a.className = 'cookie-consent-link';
-    a.href = 'mentions-legales.html#cookies';
+    a.href = lang() === 'fr' ? 'mentions-legales.html#cookies' : 'privacy.html#cookies';
     a.textContent = t.more;
     p.appendChild(a);
     text.appendChild(h);
@@ -130,10 +168,15 @@
       if (e.key === 'Escape') { decide('refused'); }
     });
 
-    requestAnimationFrame(function () {
-      wrap.classList.add('is-visible');
-      try { accept.focus(); } catch (e) {}
-    });
+    window.setTimeout(function () {
+      requestAnimationFrame(function () {
+        if (bannerEl !== wrap) return;
+        wrap.classList.add('is-visible');
+        // Premier affichage automatique : ne pas voler le focus (un Entrée en cours
+        // vaudrait consentement). Focus seulement quand le visiteur rouvre le bandeau.
+        if (!delayMs) { try { accept.focus(); } catch (e) {} }
+      });
+    }, delayMs || 0);
   }
 
   // Réouverture depuis le footer / n'importe quel [data-cb-open-consent]
@@ -147,5 +190,5 @@
   var choice = read();
   if (choice === 'accepted') { updateConsent(true); return; }
   if (choice === 'refused') { updateConsent(false); return; }
-  buildBanner();
+  buildBanner(FIRST_SHOW_DELAY_MS);
 })();
