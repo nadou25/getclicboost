@@ -13,3 +13,6 @@ sites/
 
 # local preview config
 .claude/
+
+# private prospecting tool and preview generator (never published)
+_prospection/
