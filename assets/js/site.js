@@ -19,7 +19,10 @@
     spotsTaken: 0
   });
 
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@clicboost.fr';
+  // Web3Forms forwards the request to the Clicboost mailbox. Its access key is
+  // meant to sit in public page code: it can only send mail to that one inbox.
+  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  var FORM_ACCESS_KEY = '2147c5ae-40b9-4668-80dd-26c29244c1f4';
   var FORM_TIMEOUT_MS = 15000;
   var CONTACT_EMAIL = 'contact@getclicboost.com';
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -404,7 +407,7 @@
       var data = readForm(form);
 
       // Honeypot: bots fill it, people never see it. Pretend it worked.
-      if (data._honey) { form.hidden = true; done.hidden = false; return; }
+      if (data.botcheck) { form.hidden = true; done.hidden = false; return; }
 
       var errors = validate(data);
       showErrors(form, errors);
@@ -417,9 +420,9 @@
       button.disabled = true;
 
       var payload = {
-        _subject: 'Founding spot request — ' + data.business + ' (' + data.location + ')',
-        _template: 'table',
-        _captcha: 'false',
+        access_key: FORM_ACCESS_KEY,
+        subject: 'Founding spot request — ' + data.business + ' (' + data.location + ')',
+        from_name: 'getclicboost.com',
         name: data.name,
         email: data.email,
         business: data.business,

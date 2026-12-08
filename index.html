@@ -581,11 +581,11 @@
         </div>
 
         <div data-reveal style="--d:.08s">
-          <form class="form" id="claimForm" method="post" action="https://formsubmit.co/contact@clicboost.fr" novalidate aria-label="Founding spot request">
+          <form class="form" id="claimForm" method="post" action="https://api.web3forms.com/submit" novalidate aria-label="Founding spot request">
             <!-- Used only if JavaScript is off: the browser then posts the form directly. -->
-            <input type="hidden" name="_subject" value="Founding spot request (getclicboost.com)" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="access_key" value="2147c5ae-40b9-4668-80dd-26c29244c1f4" />
+            <input type="hidden" name="subject" value="Founding spot request (getclicboost.com)" />
+            <input type="hidden" name="from_name" value="getclicboost.com" />
             <noscript><p class="form-note">Prefer email? Write to <a href="mailto:contact@getclicboost.com">contact@getclicboost.com</a> and you will get a reply within one business day.</p></noscript>
             <div class="form-row">
               <div class="field">
@@ -628,7 +628,7 @@
             </div>
             <div class="hp" aria-hidden="true">
               <label for="f-hp">Leave this field empty</label>
-              <input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+              <input id="f-hp" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <p class="form-status" id="claimStatus" role="status" aria-live="polite"></p>
             <div class="form-foot">
@@ -683,6 +683,6 @@
 </footer>
 
 <script src="assets/js/consent.js?v=5" defer></script>
-<script src="assets/js/site.js?v=5" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
