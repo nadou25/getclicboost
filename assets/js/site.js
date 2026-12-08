@@ -21,7 +21,7 @@
 
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@clicboost.fr';
   var FORM_TIMEOUT_MS = 15000;
-  var CONTACT_EMAIL = 'contact@clicboost.fr';
+  var CONTACT_EMAIL = 'contact@getclicboost.com';
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var doc = document;
