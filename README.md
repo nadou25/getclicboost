@@ -10,8 +10,6 @@ The home page is the French sales page of **Marge Traiteur**, a costing tool for
 index.html         Home page: Marge Traiteur sales page and free simulator
 marge-traiteur/    Same sales page, delivery page, installable app and the encrypted software
 404.html           Not-found page
-demos/<slug>/      Eight demo websites of fictional businesses (noindex)
-previews/<slug>/   Design previews made for prospects (noindex)
 ```
 
 ## Things to keep true
