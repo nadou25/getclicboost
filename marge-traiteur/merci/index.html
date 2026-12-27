@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; base-uri 'none'; form-action 'none';"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/png" href="/marge-traiteur/app/icone-192.png"><title>Votre logiciel Marge Traiteur</title><style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:18px}
+:root{--ink:#1d1b25;--paper:#f8f6f1;--text:#45414d;--line:#d7d2ca;--apricot:#ffb178;--rust:#8b360f;--coffee:#2a2527;--p0:#99431a;--p1:#5557a4;--p2:#245a82;--p3:#785570;--p4:#55633a;--courbe:#1f6fae;--shadow:0 12px 40px #2b191207}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,a,input,select,textarea,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,summary,select{cursor:pointer}a{text-underline-offset:4px}button,a{touch-action:manipulation}
+button,.btn{background:var(--ink);color:#fff;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:650;border-radius:10px;padding:13px 20px;transition:background .18s,transform .18s,border-color .18s}
+button:hover,.btn:hover{background:#393443}button:active,.btn:active{transform:translateY(1px)}button:disabled{background:#ebe7e1;color:#57515e;cursor:not-allowed;border-color:#aaa4a0}
+.alt{background:#fff;border-color:#837976;color:var(--ink)}.alt:hover{background:#f3efe9;border-color:#403b43}
+.pop{background:var(--apricot);color:#241619}.pop:hover{background:#ffc9a2}
+:focus-visible{outline:3px solid #2271e8;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[hidden]{display:none!important}.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a.brandLink{text-decoration:none;display:inline-flex;align-items:center}.brand{display:inline-flex;align-items:center;gap:9px;font-weight:740;font-size:25px;line-height:1;letter-spacing:-1.35px}.brand svg{height:35px;width:35px;flex:none}
+.icon{display:inline-block;width:20px;height:20px;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}p{color:var(--text)}.muted,small{font-size:14px;color:var(--text)}.row,.pair,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row,.pair{justify-content:space-between}
+input,textarea,select{accent-color:#903710}input:not([type=checkbox],[type=range]),textarea,select{background:#fff;color:var(--ink);border:1px solid #817a85;border-radius:9px;font-size:16px;font-weight:530;min-width:0;min-height:44px;width:100%;padding:11px 13px}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#665f6b;opacity:1}label{font-weight:600;display:block;font-size:14px}input:invalid,textarea:invalid{border-color:#ad2c19!important;background:#fff2ef!important}
+.pair{font-size:14px;gap:6px;padding:6px 0}.stack{height:13px;border-radius:5px;display:flex;overflow:hidden;margin:12px 0}.stack i+i{box-shadow:inset 2px 0 white}.eyebrow{font-weight:700;font-size:12px;line-height:1.45;letter-spacing:1.8px;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:var(--rust)}
+.panel{padding:26px;border-radius:18px;background:white;border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.note{padding:14px 16px;border-radius:11px;background:#eeedff;color:#282255;font-size:15px}.note.warn{background:#ffead8;color:#702306}
+.courbe{position:relative;margin:14px 0 4px;min-height:40px}.courbe svg{display:block;width:100%;height:auto;overflow:visible;border-radius:6px;touch-action:pan-y}
+.courbe .grille{stroke:#e7e2dc;stroke-width:1}.courbe .zero{stroke:#8b838a;stroke-width:1}.courbe .axe{font-size:12px;fill:#514b55}.courbe .rep{font-size:12px;font-weight:680;fill:var(--ink)}
+.courbe .trait{fill:none;stroke:var(--courbe);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.courbe .point{fill:var(--courbe);stroke:#fff;stroke-width:2}.courbe .seuil{stroke:#5f5863;stroke-width:1;stroke-dasharray:4 4}.courbe .viseur line{stroke:#5f5863;stroke-width:1}
+.bulle{position:absolute;pointer-events:none;background:#201c24;color:#fff;border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.45;white-space:nowrap;box-shadow:0 6px 18px #1b161f33;z-index:3}.bulle b,.bulle span{display:block}
+.dark{color:#fff;background:var(--ink)}.dark p,.dark small{color:#e1dde0}.dark .eyebrow{color:var(--apricot)}
+summary{font-weight:620;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;font-weight:400;font-size:1.42em;line-height:1}details[open]>summary:after{content:'−'}
+button:focus:not(:focus-visible){outline:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}}
+@media(forced-colors:active){button,.btn{border:2px solid ButtonText}button[aria-pressed=true],[aria-current=true]{outline:2px solid Highlight}input{border:2px solid ButtonText!important}}body{padding:0 5%}main{max-width:615px;margin:8vh auto}.panel{padding:clamp(22px,6vw,43px)}h1{font:400 clamp(35px,6vw,48px)/1.08 Georgia,serif;letter-spacing:-.04em;margin-bottom:15px}p{line-height:1.55}hr{border:none;border-top:1px solid var(--line);margin:23px 0}#get,#app,#retry{margin-top:22px}.small{font-size:15px;margin-bottom:15px}a{font-weight:650;color:var(--rust)}</style></head>
+<body><main><section class="panel"><span class="brand"><svg viewBox="0 0 42 42" aria-hidden="true" fill="none"><path d="M32.5 31.7A15 15 0 1 1 19 6.1" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/><path d="M29 0C30.1 9.5 33 12.2 42 13.5 32.8 15 30.4 17.5 29 27 27.5 17.6 25.2 15 16 13.5 25.3 12.1 27.5 9.4 29 0Z" fill="#ffb178"/></svg>Clicboost</span><hr><h1>Votre logiciel</h1><p id="state" role="status">Préparation de votre exemplaire…</p><button id="get" hidden>Télécharger Marge Traiteur</button> <a class="btn alt" id="app" target="_blank" rel="noopener" hidden>Installer l’application</a><button id="retry" hidden>Réessayer</button><hr><p class="small">Après téléchargement, ouvrez le fichier HTML dans Chrome ou Edge sur ordinateur et conservez-en une copie. « Installer l’application » ouvre le logiciel dans un nouvel onglet : son bouton « Installer » l’ajoute à votre bureau et il s’ouvre ensuite sans connexion.</p><p class="small"><b>Gardez l’adresse de cette page</b>, reçue par e-mail après votre paiement, par exemple dans vos favoris : elle vous redonne accès au téléchargement.</p><a href="/marge-traiteur/#infos">Contacter le vendeur</a></section></main>
+<script>// Coffre : en hébergement statique, le logiciel n’est publié que chiffré (AES-256-GCM).
+// Format d’un coffre : 12 octets de vecteur, puis le texte chiffré suivi de son sceau.
+// La clé (32 octets, écrits en base64 pour adresse web) figure dans l’adresse de la page de livraison remise à l’acheteur.
+const FORME_CLE=/^[A-Za-z0-9_-]{43}$/, CACHE='marge-traiteur-s1', ETIQUETTE_FICHIER='marge-traiteur/fichier', ETIQUETTE_APP='marge-traiteur/app';
+// L’étiquette lie chaque coffre à son usage : un coffre mis à la place d’un autre ne s’ouvre pas.
+async function dechiffrer(cle,octets,etiquette){
+ if(!FORME_CLE.test(cle))throw Error('Clé invalide.');
+ const brut=Uint8Array.from(atob(cle.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const cleAes=await crypto.subtle.importKey('raw',brut,'AES-GCM',false,['decrypt']);
+ const clair=await crypto.subtle.decrypt({name:'AES-GCM',iv:octets.slice(0,12),additionalData:new TextEncoder().encode(etiquette)},cleAes,octets.slice(12));
+ return new TextDecoder().decode(clair);
+}
+// Réponse gardée pour le logiciel déchiffré, avec les mêmes protections que la version servie par un serveur.
+const reponseLogiciel=html=>new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: 'self';connect-src 'none';object-src 'none';base-uri 'none';manifest-src 'self';worker-src 'self';frame-ancestors 'none';form-action 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+// Page de livraison : la clé, reçue par e-mail après le paiement, ouvre le coffre du fichier. Sans clé valide, rien n’est remis.
+// Elle n’est lue que dans le fragment de l’adresse (#k=…), que le navigateur n’envoie à aucun serveur.
+const BASE='/marge-traiteur/', etat=document.querySelector('#state'), telecharger=document.querySelector('#get'), appli=document.querySelector('#app'), reessayer=document.querySelector('#retry');
+const cle=(location.hash.match(/^#k=(.+)$/)||[])[1]||'';
+onhashchange=()=>location.reload();
+const REFUS='Ce lien n’est pas complet ou n’est plus valable. Rouvrez l’adresse reçue par e-mail après votre paiement, ou écrivez au vendeur avec votre reçu de paiement.';
+const dire=(texte,encore=false)=>{etat.textContent=texte;reessayer.hidden=!encore};
+async function preparer(){
+ dire('Préparation de votre exemplaire…');
+ if(!FORME_CLE.test(cle))return dire(REFUS);
+ let octets;
+ try{
+  const reponse=await fetch(BASE+'fichier.bin',{cache:'no-store'});
+  if(!reponse.ok)throw Error('Coffre indisponible.');
+  octets=new Uint8Array(await reponse.arrayBuffer());
+ }catch{return dire('Téléchargement impossible pour le moment. Vérifiez votre connexion, puis réessayez.',true)}
+ let html;
+ try{html=await dechiffrer(cle,octets,ETIQUETTE_FICHIER)}catch{return dire(REFUS,true)}
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+ telecharger.onclick=()=>{const lien=document.createElement('a');lien.href=url;lien.download='Marge-Traiteur.html';lien.click()};
+ appli.href=BASE+'app/acces/#k='+cle;
+ telecharger.hidden=false;appli.hidden=false;
+ dire('Merci pour votre achat. Votre exemplaire de Marge Traiteur est prêt.');
+}
+reessayer.onclick=preparer;preparer();</script></body></html>

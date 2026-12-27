@@ -16,3 +16,11 @@ sites/
 
 # private prospecting tool and preview generator (never published)
 _prospection/
+
+# Marge Traiteur : seul le dossier marge-traiteur/ (logiciel chiffré) est publié, déposé par l’outil deposer.mjs.
+# La clé de livraison et le logiciel en clair ne doivent jamais entrer dans ce dépôt public.
+secrets/
+cle-livraison*
+message-de-livraison*
+Marge-Traiteur.html
+Clicboost.html
